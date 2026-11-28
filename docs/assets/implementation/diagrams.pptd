@@ -1,0 +1,123 @@
+{
+  "version": "v2",
+  "title": "Vibe Knowledge Flow 实现文档流程图",
+  "size": [
+    1080,
+    480
+  ],
+  "theme": {
+    "colors": {
+      "paper": "#101C2B",
+      "ink": "#F3F7FB",
+      "secondary": "#C2D0DE",
+      "muted": "#9DB2C4",
+      "rule": "#31465B",
+      "quiet": "#536F88",
+      "track": "#68D5C4",
+      "lightTrack": "#A9E7DD",
+      "panel": "#162B3E",
+      "mintPanel": "#143C41",
+      "mintInk": "#102D31",
+      "amber": "#F4BF85",
+      "amberPanel": "#382B29"
+    },
+    "textStyles": {
+      "title": {
+        "fontSize": 37,
+        "fontFamily": {
+          "latin": "Noto Serif SC",
+          "ea": "Noto Serif SC"
+        },
+        "color": "$ink",
+        "bold": true,
+        "lineHeight": 1.2
+      },
+      "heading": {
+        "fontSize": 25,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$ink",
+        "bold": true,
+        "lineHeight": 1.2
+      },
+      "body": {
+        "fontSize": 22,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$secondary",
+        "bold": false,
+        "lineHeight": 1.2
+      },
+      "label": {
+        "fontSize": 19,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$muted",
+        "bold": false,
+        "lineHeight": 1.2
+      },
+      "code": {
+        "fontSize": 21,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$track",
+        "bold": true,
+        "lineHeight": 1.2
+      },
+      "decision": {
+        "fontSize": 22,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$ink",
+        "bold": true,
+        "lineHeight": 1.2
+      },
+      "strong": {
+        "fontSize": 30,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$ink",
+        "bold": true,
+        "lineHeight": 1.2
+      },
+      "result": {
+        "fontSize": 25,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$lightTrack",
+        "bold": true,
+        "lineHeight": 1.2
+      },
+      "amber": {
+        "fontSize": 20,
+        "fontFamily": {
+          "latin": "Noto Sans SC",
+          "ea": "Noto Sans SC"
+        },
+        "color": "$amber",
+        "bold": true,
+        "lineHeight": 1.2
+      }
+    }
+  },
+  "pages": [
+    "pages/speech-adoption.page",
+    "pages/build-and-resume.page",
+    "pages/review-gate.page",
+    "pages/reading-window.page"
+  ]
+}

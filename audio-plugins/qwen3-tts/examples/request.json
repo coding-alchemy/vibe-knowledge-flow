@@ -1,0 +1,18 @@
+{
+  "requestId": "window-reflection-demo",
+  "language": "zh-CN",
+  "phrases": [
+    {
+      "id": "observation",
+      "speechText": "晚上往窗外看时，你可能先看见玻璃里的室内倒影。"
+    },
+    {
+      "id": "explanation",
+      "speechText": "关掉室内的灯，玻璃反射回来的室内光变少，窗外的景物就更容易看清。"
+    },
+    {
+      "id": "try-it",
+      "speechText": "站在原地，比较开灯和关灯时看到的画面。"
+    }
+  ]
+}

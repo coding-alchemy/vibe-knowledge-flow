@@ -1,0 +1,428 @@
+{
+  "pageType": "diagram",
+  "background": {
+    "type": "solid",
+    "color": "$paper"
+  },
+  "notes": "这是设有揭晓时的时序示意。最后条件齐备至最早终点包含实际阅读时间。必要对照先消失也会结束可用区间。",
+  "elements": [
+    {
+      "elementId": "heading",
+      "elementType": "text",
+      "bounds": [
+        48,
+        28,
+        984,
+        61
+      ],
+      "content": {
+        "text": "读屏判断窗口",
+        "style": "$title",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "header-rule",
+      "elementType": "line",
+      "bounds": [
+        48,
+        104,
+        984,
+        1
+      ],
+      "viewBox": [
+        984,
+        1
+      ],
+      "points": "0,0 984,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 1.4,
+        "color": "$rule"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "timeline",
+      "elementType": "line",
+      "bounds": [
+        48,
+        253,
+        976,
+        1
+      ],
+      "viewBox": [
+        976,
+        1
+      ],
+      "points": "0,0 976,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2.6,
+        "color": "$quiet"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "window",
+      "elementType": "shape",
+      "bounds": [
+        188,
+        221,
+        596,
+        64
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$track"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "read",
+      "elementType": "shape",
+      "bounds": [
+        188,
+        221,
+        265,
+        64
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$lightTrack"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "opening-cut",
+      "elementType": "line",
+      "bounds": [
+        188,
+        195,
+        1,
+        108
+      ],
+      "viewBox": [
+        1,
+        108
+      ],
+      "points": "0,0 0,108",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2,
+        "color": "$lightTrack"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "divider",
+      "elementType": "line",
+      "bounds": [
+        453,
+        221,
+        1,
+        64
+      ],
+      "viewBox": [
+        1,
+        64
+      ],
+      "points": "0,0 0,64",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$mintInk"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "closing-cut",
+      "elementType": "line",
+      "bounds": [
+        784,
+        195,
+        1,
+        142
+      ],
+      "viewBox": [
+        1,
+        142
+      ],
+      "points": "0,0 0,142",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2.8,
+        "color": "$amber"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "trigger-left",
+      "elementType": "line",
+      "bounds": [
+        659,
+        337,
+        125,
+        23
+      ],
+      "viewBox": [
+        125,
+        23
+      ],
+      "points": "0,23 0,0 125,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2,
+        "color": "$amber"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "trigger-right",
+      "elementType": "line",
+      "bounds": [
+        784,
+        337,
+        125,
+        23
+      ],
+      "viewBox": [
+        125,
+        23
+      ],
+      "points": "125,23 125,0 0,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2,
+        "color": "$amber"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "end-fork",
+      "elementType": "shape",
+      "bounds": [
+        780,
+        333,
+        8,
+        8
+      ],
+      "shapeName": "ellipse",
+      "fill": {
+        "type": "solid",
+        "color": "$amber"
+      }
+    },
+    {
+      "elementId": "start",
+      "elementType": "text",
+      "bounds": [
+        64,
+        141,
+        248,
+        41
+      ],
+      "content": {
+        "text": "最后必要条件齐备",
+        "style": "$heading",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "end",
+      "elementType": "text",
+      "bounds": [
+        648,
+        141,
+        272,
+        41
+      ],
+      "content": {
+        "text": "先发生的事件决定终点",
+        "style": "$heading",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "reading-step",
+      "elementType": "text",
+      "bounds": [
+        188,
+        226,
+        265,
+        53
+      ],
+      "content": {
+        "text": "读清图文",
+        "style": "$heading",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false,
+        "color": "$mintInk"
+      }
+    },
+    {
+      "elementId": "thinking-step",
+      "elementType": "text",
+      "bounds": [
+        453,
+        226,
+        331,
+        53
+      ],
+      "content": {
+        "text": "独立判断",
+        "style": "$heading",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false,
+        "color": "$mintInk"
+      }
+    },
+    {
+      "elementId": "earlier-context",
+      "elementType": "text",
+      "bounds": [
+        48,
+        266,
+        139,
+        33
+      ],
+      "content": {
+        "text": "题面陆续出现",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "axis-label",
+      "elementType": "text",
+      "bounds": [
+        936,
+        263,
+        96,
+        30
+      ],
+      "content": {
+        "text": "播放时间",
+        "style": "$label",
+        "align": [
+          "right",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "reveal",
+      "elementType": "text",
+      "bounds": [
+        547,
+        367,
+        225,
+        40
+      ],
+      "content": {
+        "text": "任一通道揭晓",
+        "style": "$amber",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "contrast-visible",
+      "elementType": "text",
+      "bounds": [
+        797,
+        367,
+        225,
+        40
+      ],
+      "content": {
+        "text": "必要对照消失",
+        "style": "$amber",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "time-semantics",
+      "elementType": "text",
+      "bounds": [
+        48,
+        419,
+        650,
+        35
+      ],
+      "content": {
+        "text": "可用区间包含阅读时间，以成片核对实际剩余时长。",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    }
+  ]
+}

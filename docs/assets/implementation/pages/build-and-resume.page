@@ -1,0 +1,518 @@
+{
+  "pageType": "diagram",
+  "background": {
+    "type": "solid",
+    "color": "$paper"
+  },
+  "notes": "render 读取当前 Film 与资源并冻结新构建。resume 核验指定的原构建。两条路径都在冻结运行时执行。",
+  "elements": [
+    {
+      "elementId": "heading",
+      "elementType": "text",
+      "bounds": [
+        48,
+        28,
+        984,
+        61
+      ],
+      "content": {
+        "text": "新建构建与恢复",
+        "style": "$title",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "header-rule",
+      "elementType": "line",
+      "bounds": [
+        48,
+        104,
+        984,
+        1
+      ],
+      "viewBox": [
+        984,
+        1
+      ],
+      "points": "0,0 984,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 1.4,
+        "color": "$rule"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "fresh-in",
+      "elementType": "line",
+      "bounds": [
+        221,
+        192,
+        45,
+        1
+      ],
+      "viewBox": [
+        45,
+        1
+      ],
+      "points": "0,0 45,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "resume-in",
+      "elementType": "line",
+      "bounds": [
+        221,
+        340,
+        45,
+        1
+      ],
+      "viewBox": [
+        45,
+        1
+      ],
+      "points": "0,0 45,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$quiet"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "fresh-join",
+      "elementType": "line",
+      "bounds": [
+        524,
+        192,
+        34,
+        74
+      ],
+      "viewBox": [
+        34,
+        74
+      ],
+      "points": "0,0 34,0 34,74",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "resume-join",
+      "elementType": "line",
+      "bounds": [
+        524,
+        266,
+        34,
+        74
+      ],
+      "viewBox": [
+        34,
+        74
+      ],
+      "points": "0,74 34,74 34,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$quiet"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "execute-in",
+      "elementType": "line",
+      "bounds": [
+        558,
+        266,
+        64,
+        1
+      ],
+      "viewBox": [
+        64,
+        1
+      ],
+      "points": "0,0 64,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "execute-out",
+      "elementType": "line",
+      "bounds": [
+        857,
+        266,
+        56,
+        1
+      ],
+      "viewBox": [
+        56,
+        1
+      ],
+      "points": "0,0 56,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "freeze-box",
+      "elementType": "shape",
+      "bounds": [
+        277,
+        145,
+        248,
+        94
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$rule"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "verify-box",
+      "elementType": "shape",
+      "bounds": [
+        277,
+        293,
+        248,
+        94
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$rule"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "execute-box",
+      "elementType": "shape",
+      "bounds": [
+        634,
+        209,
+        224,
+        114
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$mintPanel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$track"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "join",
+      "elementType": "shape",
+      "bounds": [
+        553,
+        261,
+        10,
+        10
+      ],
+      "shapeName": "ellipse",
+      "fill": {
+        "type": "solid",
+        "color": "$track"
+      }
+    },
+    {
+      "elementId": "fresh-label",
+      "elementType": "text",
+      "bounds": [
+        48,
+        141,
+        173,
+        49
+      ],
+      "content": {
+        "text": "render",
+        "style": "$strong",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "fresh-input",
+      "elementType": "text",
+      "bounds": [
+        48,
+        191,
+        173,
+        31
+      ],
+      "content": {
+        "text": "当前 Film 与资源",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false,
+        "color": "$secondary"
+      }
+    },
+    {
+      "elementId": "resume-label",
+      "elementType": "text",
+      "bounds": [
+        48,
+        289,
+        173,
+        49
+      ],
+      "content": {
+        "text": "resume",
+        "style": "$strong",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "resume-input",
+      "elementType": "text",
+      "bounds": [
+        48,
+        339,
+        174,
+        31
+      ],
+      "content": {
+        "text": "指定原 buildId",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false,
+        "color": "$secondary"
+      }
+    },
+    {
+      "elementId": "revision",
+      "elementType": "text",
+      "bounds": [
+        298,
+        153,
+        215,
+        37
+      ],
+      "content": {
+        "text": "计算 revisionId",
+        "style": "$heading",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "new-build",
+      "elementType": "text",
+      "bounds": [
+        298,
+        195,
+        215,
+        29
+      ],
+      "content": {
+        "text": "生成新 buildId 并冻结",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "verify",
+      "elementType": "text",
+      "bounds": [
+        298,
+        301,
+        214,
+        37
+      ],
+      "content": {
+        "text": "核验原冻结输入",
+        "style": "$heading",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "verify-code",
+      "elementType": "text",
+      "bounds": [
+        298,
+        343,
+        214,
+        29
+      ],
+      "content": {
+        "text": "沿用冻结代码",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "execute",
+      "elementType": "text",
+      "bounds": [
+        651,
+        225,
+        190,
+        41
+      ],
+      "content": {
+        "text": "冻结运行时",
+        "style": "$heading",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "execute-detail",
+      "elementType": "text",
+      "bounds": [
+        651,
+        270,
+        190,
+        36
+      ],
+      "content": {
+        "text": "执行制作阶段",
+        "style": "$body",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "build-result",
+      "elementType": "text",
+      "bounds": [
+        927,
+        225,
+        105,
+        42
+      ],
+      "content": {
+        "text": "完成构建",
+        "style": "$result",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "build-condition",
+      "elementType": "text",
+      "bounds": [
+        905,
+        280,
+        128,
+        31
+      ],
+      "content": {
+        "text": "媒体检查通过",
+        "style": "$label",
+        "align": [
+          "right",
+          "middle"
+        ],
+        "wrap": false
+      }
+    }
+  ]
+}

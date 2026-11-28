@@ -1,0 +1,65 @@
+{
+  "version": "v2",
+  "title": "Vibe Knowledge Flow 当前实现架构",
+  "size": [
+    1600,
+    1260
+  ],
+  "theme": {
+    "colors": {
+      "bg": "#F6F8FA",
+      "ink": "#172E3B",
+      "muted": "#506777",
+      "line": "#6A8A99",
+      "teal": "#147568",
+      "paleTeal": "#E4F2EE",
+      "blue": "#245D8A",
+      "paleBlue": "#EAF1F8",
+      "white": "#FFFFFF",
+      "border": "#CCD9E1"
+    },
+    "textStyles": {
+      "title": {
+        "fontSize": 42,
+        "bold": true,
+        "color": "$ink",
+        "fontFamily": {
+          "latin": "Arial",
+          "ea": "Heiti SC"
+        },
+        "lineHeight": 1.25
+      },
+      "heading": {
+        "fontSize": 27,
+        "bold": true,
+        "color": "$ink",
+        "fontFamily": {
+          "latin": "Arial",
+          "ea": "Heiti SC"
+        },
+        "lineHeight": 1.25
+      },
+      "body": {
+        "fontSize": 23,
+        "color": "$ink",
+        "fontFamily": {
+          "latin": "Arial",
+          "ea": "Heiti SC"
+        },
+        "lineHeight": 1.25
+      },
+      "small": {
+        "fontSize": 20,
+        "color": "$muted",
+        "fontFamily": {
+          "latin": "Arial",
+          "ea": "Heiti SC"
+        },
+        "lineHeight": 1.25
+      }
+    }
+  },
+  "pages": [
+    "pages/architecture.page"
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "pageType": "diagram",
+  "background": {
+    "type": "solid",
+    "color": "$paper"
+  },
+  "notes": "按审阅记录边界切分构建范围，各子区间取三类最新有效结论。暂存后在发布前复核。",
+  "elements": [
+    {
+      "elementId": "heading",
+      "elementType": "text",
+      "bounds": [
+        48,
+        28,
+        984,
+        61
+      ],
+      "content": {
+        "text": "正式导出的审阅门槛",
+        "style": "$title",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "header-rule",
+      "elementType": "line",
+      "bounds": [
+        48,
+        104,
+        984,
+        1
+      ],
+      "viewBox": [
+        984,
+        1
+      ],
+      "points": "0,0 984,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 1.4,
+        "color": "$rule"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "request-evidence",
+      "elementType": "line",
+      "bounds": [
+        202,
+        230,
+        51,
+        1
+      ],
+      "viewBox": [
+        51,
+        1
+      ],
+      "points": "0,0 51,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "evidence-gate",
+      "elementType": "line",
+      "bounds": [
+        487,
+        230,
+        63,
+        1
+      ],
+      "viewBox": [
+        63,
+        1
+      ],
+      "points": "0,0 63,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "gate-package",
+      "elementType": "line",
+      "bounds": [
+        738,
+        230,
+        54,
+        1
+      ],
+      "viewBox": [
+        54,
+        1
+      ],
+      "points": "0,0 54,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "gate-failure",
+      "elementType": "line",
+      "bounds": [
+        646,
+        281,
+        1,
+        86
+      ],
+      "viewBox": [
+        1,
+        86
+      ],
+      "points": "0,0 0,86",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2,
+        "color": "$amber"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "package-publish",
+      "elementType": "line",
+      "bounds": [
+        918,
+        274,
+        1,
+        93
+      ],
+      "viewBox": [
+        1,
+        93
+      ],
+      "points": "0,0 0,93",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "evidence-panel",
+      "elementType": "shape",
+      "bounds": [
+        264,
+        180,
+        224,
+        100
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$rule"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "decision",
+      "elementType": "shape",
+      "bounds": [
+        550,
+        179,
+        192,
+        102
+      ],
+      "shapeName": "diamond",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$quiet"
+      }
+    },
+    {
+      "elementId": "package-panel",
+      "elementType": "shape",
+      "bounds": [
+        802,
+        187,
+        230,
+        88
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$rule"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "block-panel",
+      "elementType": "shape",
+      "bounds": [
+        525,
+        380,
+        242,
+        57
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$amberPanel"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "publish-panel",
+      "elementType": "shape",
+      "bounds": [
+        802,
+        380,
+        230,
+        57
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$mintPanel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$track"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "request-title",
+      "elementType": "text",
+      "bounds": [
+        48,
+        190,
+        161,
+        43
+      ],
+      "content": {
+        "text": "指定完成构建",
+        "style": "$heading",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "request-detail",
+      "elementType": "text",
+      "bounds": [
+        48,
+        239,
+        160,
+        30
+      ],
+      "content": {
+        "text": "使用其帧范围",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "checks",
+      "elementType": "text",
+      "bounds": [
+        267,
+        136,
+        224,
+        32
+      ],
+      "content": {
+        "text": "内容 · 视觉 · 音画",
+        "style": "$code",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "evidence-title",
+      "elementType": "text",
+      "bounds": [
+        280,
+        188,
+        192,
+        40
+      ],
+      "content": {
+        "text": "按审阅边界分段",
+        "style": "$heading",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "evidence-detail",
+      "elementType": "text",
+      "bounds": [
+        280,
+        234,
+        195,
+        30
+      ],
+      "content": {
+        "text": "各类取最新有效结论",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "decision-text",
+      "elementType": "text",
+      "bounds": [
+        561,
+        212,
+        170,
+        34
+      ],
+      "content": {
+        "text": "每段均通过？",
+        "style": "$decision",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "package-title",
+      "elementType": "text",
+      "bounds": [
+        823,
+        195,
+        187,
+        42
+      ],
+      "content": {
+        "text": "组包并复核",
+        "style": "$heading",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "package-detail",
+      "elementType": "text",
+      "bounds": [
+        823,
+        241,
+        205,
+        29
+      ],
+      "content": {
+        "text": "发布前核验最新审阅",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "no",
+      "elementType": "text",
+      "bounds": [
+        660,
+        308,
+        29,
+        30
+      ],
+      "content": {
+        "text": "否",
+        "style": "$amber",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "yes",
+      "elementType": "text",
+      "bounds": [
+        755,
+        194,
+        36,
+        30
+      ],
+      "content": {
+        "text": "是",
+        "style": "$code",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "gate-checked",
+      "elementType": "text",
+      "bounds": [
+        932,
+        304,
+        98,
+        30
+      ],
+      "content": {
+        "text": "复核通过",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false,
+        "color": "$lightTrack"
+      }
+    },
+    {
+      "elementId": "error",
+      "elementType": "text",
+      "bounds": [
+        532,
+        385,
+        228,
+        43
+      ],
+      "content": {
+        "text": "REVIEW_REQUIRED",
+        "style": "$amber",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "published",
+      "elementType": "text",
+      "bounds": [
+        807,
+        385,
+        220,
+        43
+      ],
+      "content": {
+        "text": "发布不可变交付包",
+        "style": "$result",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    }
+  ]
+}

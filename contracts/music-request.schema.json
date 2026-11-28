@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "AssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "AudioAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sampleRate": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "totalSamples": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "sampleRate",
+        "channels",
+        "totalSamples"
+      ],
+      "title": "AudioAsset",
+      "type": "object"
+    },
+    "MusicAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "$ref": "#/$defs/AudioAsset"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AssetRef"
+        }
+      },
+      "required": [
+        "audio",
+        "provenance"
+      ],
+      "title": "MusicAsset",
+      "type": "object"
+    },
+    "MusicPlacement": {
+      "additionalProperties": false,
+      "properties": {
+        "duckingDb": {
+          "default": 0,
+          "maximum": 0,
+          "type": "number"
+        },
+        "endSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fadeInSamples": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fadeOutSamples": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "gainDb": {
+          "type": "number"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "loop": {
+          "default": false,
+          "type": "boolean"
+        },
+        "loopCrossfadeSamples": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "music": {
+          "$ref": "#/$defs/MusicAsset"
+        },
+        "sourceEndSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sourceStartSample": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startSample",
+        "endSample",
+        "id",
+        "music",
+        "gainDb"
+      ],
+      "title": "MusicPlacement",
+      "type": "object"
+    },
+    "MusicRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "placements": {
+          "items": {
+            "$ref": "#/$defs/MusicPlacement"
+          },
+          "type": "array"
+        },
+        "range": {
+          "$ref": "#/$defs/SampleRange"
+        },
+        "schemaVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "speechIntervals": {
+          "items": {
+            "$ref": "#/$defs/SampleRange"
+          },
+          "type": "array"
+        },
+        "totalSamples": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "totalSamples",
+        "placements"
+      ],
+      "title": "MusicRequest",
+      "type": "object"
+    },
+    "SampleRange": {
+      "additionalProperties": false,
+      "properties": {
+        "endSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startSample",
+        "endSample"
+      ],
+      "title": "SampleRange",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/MusicRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

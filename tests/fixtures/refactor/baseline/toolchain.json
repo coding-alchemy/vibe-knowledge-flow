@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "platform": "darwin",
+  "arch": "arm64",
+  "nodeVersion": "v24.22.1",
+  "lockSha256": "9dcb2b52a2f858d6a75df87569b0c9da49cfcb7ff172fca3383b50777f72b32d",
+  "chromiumVersion": "141.0.7390.37",
+  "ffmpegVersion": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "fontRefs": [
+    {
+      "path": "assets/fonts/NotoSerifSC.ttf",
+      "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9"
+    }
+  ],
+  "runtimeSha256": "eb5679a944f1b86fea62b871427c8c1e0e0d18ee79030d482b06b5a493798f95",
+  "fixtureSha256": "7768661b616074b5b74681757d647beff19897ff0230713c94918df9d83443ba",
+  "sourceSha256": "0e394d9128bd66ffc6f90643a6404b07d7347436614c4588a665d5212a6ba247",
+  "files": {
+    "timeline.json": "6c2835cc6f2056b6c43c341c0abbeadf29e113221f1f31706f480469d0b6ac50",
+    "sources-on-000.png": "eb7e631da22c55ac3c5c54c28a9e444044ba1cd1990f81e8a6070f784810c900",
+    "sources-on-009.png": "949682e4b1b102efb5d465abfafaafaa8635e2f8399a929011366fcba6bfc85d",
+    "sources-on-023.png": "1595e11be575f47211fd96af62824fbc0a26158e8d079ff5c00053a289ab261a",
+    "sources-on-024.png": "4661f36dc75ddd3fc27f85d17ff62f55fbbda6e5880a347a2c086698ef4ca7d7",
+    "sources-on-027.png": "376e13ed8bcdc768a3ade3e74224a2578faa938d0635683b8740866285d8b3ea",
+    "sources-on-029.png": "9e4817ad7a72a1165fbe127cc39852724eb2a8f19ba5bccc5e06a29f3364f3c3",
+    "sources-on-030.png": "36f6e45ac6c33c14ca0289a9f3ddb992b34bb0fff3c4605e7d465ac24656ea59",
+    "sources-on-037.png": "36f6e45ac6c33c14ca0289a9f3ddb992b34bb0fff3c4605e7d465ac24656ea59",
+    "sources-on-038.png": "98a9b262e5f368a360a8bc1fda6e2d52f714a3009e780698509c40151bc8e2bc",
+    "sources-on-059.png": "98a9b262e5f368a360a8bc1fda6e2d52f714a3009e780698509c40151bc8e2bc",
+    "sources-off-027.png": "b20c57703062e289c322f3855330482e447d563ca06e93a3608104ddcaad6ff5"
+  }
+}

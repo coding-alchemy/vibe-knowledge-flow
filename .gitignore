@@ -1,0 +1,14 @@
+node_modules/
+.playwright/
+# Local content projects: inputs, snapshots, drafts, assets and outputs.
+/projects/
+# Keep private files from the previous voice library location out of Git.
+/data/voice-library
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/

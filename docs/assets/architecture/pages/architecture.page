@@ -1,0 +1,997 @@
+{
+  "pageType": "architecture",
+  "background": {
+    "type": "solid",
+    "color": "$bg"
+  },
+  "notes": "概览当前实现的模块边界与结果流转；细节以实现文档和代码为准。",
+  "elements": [
+    {
+      "elementId": "title",
+      "elementType": "text",
+      "bounds": [
+        72,
+        38,
+        1430,
+        60
+      ],
+      "content": {
+        "style": "$title",
+        "text": "独立能力，按需组成知识短片",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "subtitle",
+      "elementType": "text",
+      "bounds": [
+        74,
+        101,
+        1430,
+        32
+      ],
+      "content": {
+        "style": "$small",
+        "text": "Vibe Knowledge Flow · 当前实现架构",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "agent-band",
+      "elementType": "shape",
+      "bounds": [
+        72,
+        164,
+        1456,
+        144
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$paleTeal"
+      }
+    },
+    {
+      "elementId": "agent-marker",
+      "elementType": "shape",
+      "bounds": [
+        72,
+        164,
+        7,
+        144
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "agent-title",
+      "elementType": "text",
+      "bounds": [
+        103,
+        182,
+        405,
+        40
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "工作流 / 宿主 Agent",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "agent-name",
+      "elementType": "text",
+      "bounds": [
+        560,
+        184,
+        905,
+        36
+      ],
+      "content": {
+        "style": "$body",
+        "text": "vibe-knowledge-flow：按需求选择入口与采用结果",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "skills",
+      "elementType": "text",
+      "bounds": [
+        103,
+        235,
+        1320,
+        40
+      ],
+      "content": {
+        "style": "$body",
+        "text": "内容理解  ·  解释与分镜  ·  视觉表达  ·  语音制作  ·  BGM  ·  视频制作",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "cap-label",
+      "elementType": "text",
+      "bounds": [
+        74,
+        337,
+        1450,
+        36
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "Python 能力 · API / CLI 可由其他 Skill 或工具独立调用",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "authoring-block",
+      "elementType": "shape",
+      "bounds": [
+        72,
+        398,
+        700,
+        207
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$white"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.5,
+        "color": "$border"
+      }
+    },
+    {
+      "elementId": "authoring-marker",
+      "elementType": "shape",
+      "bounds": [
+        72,
+        398,
+        6,
+        207
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "sources",
+      "elementType": "text",
+      "bounds": [
+        100,
+        415,
+        205,
+        38
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "sources",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "source-output",
+      "elementType": "text",
+      "bounds": [
+        300,
+        415,
+        438,
+        38
+      ],
+      "content": {
+        "style": "$body",
+        "text": "固定来源、图片与引用",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "authoring-divider",
+      "elementType": "line",
+      "bounds": [
+        100,
+        468,
+        642,
+        1
+      ],
+      "viewBox": [
+        642,
+        1
+      ],
+      "points": "0,0 642,0",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        null
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$border"
+      }
+    },
+    {
+      "elementId": "authoring",
+      "elementType": "text",
+      "bounds": [
+        100,
+        487,
+        205,
+        38
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "authoring",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "authoring-output",
+      "elementType": "text",
+      "bounds": [
+        300,
+        487,
+        440,
+        38
+      ],
+      "content": {
+        "style": "$small",
+        "text": "内容 / 解释 / 分镜 / 视觉工作稿",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "fontSize": 21
+      }
+    },
+    {
+      "elementId": "authoring-note",
+      "elementType": "text",
+      "bounds": [
+        100,
+        549,
+        642,
+        32
+      ],
+      "content": {
+        "style": "$small",
+        "text": "Agent 创作；Python 校验、导出与保存产物",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "audio-block",
+      "elementType": "shape",
+      "bounds": [
+        826,
+        398,
+        702,
+        207
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$white"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.5,
+        "color": "$border"
+      }
+    },
+    {
+      "elementId": "audio-marker",
+      "elementType": "shape",
+      "bounds": [
+        826,
+        398,
+        6,
+        207
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "audio",
+      "elementType": "text",
+      "bounds": [
+        854,
+        415,
+        160,
+        38
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "audio",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "audio-output",
+      "elementType": "text",
+      "bounds": [
+        1015,
+        415,
+        481,
+        38
+      ],
+      "content": {
+        "style": "$body",
+        "text": "音频候选 + 时间证据",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "audio-divider",
+      "elementType": "line",
+      "bounds": [
+        854,
+        468,
+        644,
+        1
+      ],
+      "viewBox": [
+        644,
+        1
+      ],
+      "points": "0,0 644,0",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        null
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$border"
+      }
+    },
+    {
+      "elementId": "music",
+      "elementType": "text",
+      "bounds": [
+        854,
+        487,
+        160,
+        38
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "music",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "music-output",
+      "elementType": "text",
+      "bounds": [
+        1015,
+        487,
+        481,
+        38
+      ],
+      "content": {
+        "style": "$body",
+        "text": "音乐资产 / 音乐床 / 署名",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "audio-note",
+      "elementType": "text",
+      "bounds": [
+        854,
+        549,
+        644,
+        32
+      ],
+      "content": {
+        "style": "$small",
+        "text": "语音提供方可替换；语音与 BGM 可独立交付",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "left-adoption",
+      "elementType": "line",
+      "bounds": [
+        422,
+        605,
+        378,
+        45
+      ],
+      "viewBox": [
+        378,
+        45
+      ],
+      "points": "0,0 0,45 378,45",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        null
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "right-adoption",
+      "elementType": "line",
+      "bounds": [
+        800,
+        605,
+        377,
+        45
+      ],
+      "viewBox": [
+        377,
+        45
+      ],
+      "points": "377,0 377,45 0,45",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        null
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "adoption-down",
+      "elementType": "line",
+      "bounds": [
+        800,
+        650,
+        1,
+        69
+      ],
+      "viewBox": [
+        1,
+        69
+      ],
+      "points": "0,0 0,69",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        "arrow"
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "adoption-caption-bg",
+      "elementType": "shape",
+      "bounds": [
+        464,
+        630,
+        672,
+        40
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$bg"
+      }
+    },
+    {
+      "elementId": "adoption-caption",
+      "elementType": "text",
+      "bounds": [
+        464,
+        630,
+        672,
+        40
+      ],
+      "content": {
+        "style": "$small",
+        "text": "project：明确采用 → materialize / adopt / save",
+        "wrap": false,
+        "align": [
+          "center",
+          "middle"
+        ],
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "film",
+      "elementType": "shape",
+      "bounds": [
+        505,
+        721,
+        590,
+        137
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$ink"
+      }
+    },
+    {
+      "elementId": "film-title",
+      "elementType": "text",
+      "bounds": [
+        535,
+        736,
+        530,
+        58
+      ],
+      "content": {
+        "style": "$title",
+        "text": "film.json",
+        "wrap": false,
+        "align": [
+          "center",
+          "middle"
+        ],
+        "color": "$white"
+      }
+    },
+    {
+      "elementId": "film-subtitle",
+      "elementType": "text",
+      "bounds": [
+        535,
+        796,
+        530,
+        36
+      ],
+      "content": {
+        "style": "$small",
+        "text": "唯一可编辑成片定义 · 项目锁 + CAS",
+        "wrap": false,
+        "align": [
+          "center",
+          "middle"
+        ],
+        "color": "$white"
+      }
+    },
+    {
+      "elementId": "standalone-note",
+      "elementType": "text",
+      "bounds": [
+        80,
+        734,
+        380,
+        92
+      ],
+      "content": {
+        "style": "$small",
+        "text": "独立结果可直接交付\n制作成片时才进入工程",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "fontSize": 22
+      }
+    },
+    {
+      "elementId": "existing-film-note",
+      "elementType": "text",
+      "bounds": [
+        1144,
+        734,
+        370,
+        92
+      ],
+      "content": {
+        "style": "$small",
+        "text": "已有 Film 可直接制作\n无需重跑全部创作步骤",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "fontSize": 22
+      }
+    },
+    {
+      "elementId": "film-to-build",
+      "elementType": "line",
+      "bounds": [
+        290,
+        858,
+        510,
+        84
+      ],
+      "viewBox": [
+        510,
+        84
+      ],
+      "points": "510,0 510,34 0,34 0,84",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        "arrow"
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "production-label",
+      "elementType": "text",
+      "bounds": [
+        72,
+        905,
+        440,
+        32
+      ],
+      "content": {
+        "style": "$small",
+        "text": "确定性制作与交付",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "build",
+      "elementType": "shape",
+      "bounds": [
+        72,
+        948,
+        436,
+        146
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$paleBlue"
+      }
+    },
+    {
+      "elementId": "build-title",
+      "elementType": "text",
+      "bounds": [
+        97,
+        963,
+        380,
+        38
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "build + timeline",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "build-desc",
+      "elementType": "text",
+      "bounds": [
+        97,
+        1012,
+        380,
+        64
+      ],
+      "content": {
+        "style": "$small",
+        "text": "冻结输入与运行代码\n编译时间轴 · 缓存 · 恢复",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "build-render",
+      "elementType": "line",
+      "bounds": [
+        508,
+        1021,
+        45,
+        1
+      ],
+      "viewBox": [
+        45,
+        1
+      ],
+      "points": "0,0 45,0",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        "arrow"
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "renderer",
+      "elementType": "shape",
+      "bounds": [
+        566,
+        948,
+        436,
+        146
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$paleBlue"
+      }
+    },
+    {
+      "elementId": "renderer-title",
+      "elementType": "text",
+      "bounds": [
+        591,
+        963,
+        390,
+        38
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "TypeScript + Chromium",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "fontSize": 26,
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "renderer-desc",
+      "elementType": "text",
+      "bounds": [
+        591,
+        1012,
+        380,
+        64
+      ],
+      "content": {
+        "style": "$small",
+        "text": "共享场景与字幕渲染\n预览 · 正式出帧 · 布局检查",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "render-delivery",
+      "elementType": "line",
+      "bounds": [
+        1002,
+        1021,
+        45,
+        1
+      ],
+      "viewBox": [
+        45,
+        1
+      ],
+      "points": "0,0 45,0",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        "arrow"
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$blue"
+      }
+    },
+    {
+      "elementId": "delivery",
+      "elementType": "shape",
+      "bounds": [
+        1060,
+        948,
+        468,
+        146
+      ],
+      "shapeName": "rect",
+      "fill": {
+        "type": "solid",
+        "color": "$paleTeal"
+      }
+    },
+    {
+      "elementId": "delivery-title",
+      "elementType": "text",
+      "bounds": [
+        1085,
+        963,
+        415,
+        38
+      ],
+      "content": {
+        "style": "$heading",
+        "text": "审阅 → delivery",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "color": "$teal"
+      }
+    },
+    {
+      "elementId": "delivery-desc",
+      "elementType": "text",
+      "bounds": [
+        1085,
+        1012,
+        415,
+        64
+      ],
+      "content": {
+        "style": "$small",
+        "text": "内容 / 视觉 / 音画门槛\n导出媒体与不可变便携包",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "footer-rule",
+      "elementType": "line",
+      "bounds": [
+        72,
+        1134,
+        1456,
+        1
+      ],
+      "viewBox": [
+        1456,
+        1
+      ],
+      "points": "0,0 1456,0",
+      "curve": "sharp",
+      "arrow": [
+        null,
+        null
+      ],
+      "border": {
+        "style": "solid",
+        "width": 2.4,
+        "color": "$border"
+      }
+    },
+    {
+      "elementId": "portable",
+      "elementType": "text",
+      "bounds": [
+        74,
+        1156,
+        1450,
+        34
+      ],
+      "content": {
+        "style": "$body",
+        "text": "便携重渲：冻结输入 + 运行代码 + 锁定依赖 + 资源 + 审阅证据",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ]
+      }
+    },
+    {
+      "elementId": "footer",
+      "elementType": "text",
+      "bounds": [
+        74,
+        1200,
+        1450,
+        28
+      ],
+      "content": {
+        "style": "$small",
+        "text": "图中箭头表示结果流转；独立能力无需执行整条工作流。自动检查不替代实际观看与正式审阅。",
+        "wrap": false,
+        "align": [
+          "left",
+          "middle"
+        ],
+        "fontSize": 19
+      }
+    }
+  ]
+}

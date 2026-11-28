@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "FrameRange": {
+      "additionalProperties": false,
+      "properties": {
+        "endFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startFrame",
+        "endFrame"
+      ],
+      "title": "FrameRange",
+      "type": "object"
+    },
+    "ReviewFile": {
+      "additionalProperties": false,
+      "properties": {
+        "records": {
+          "items": {
+            "$ref": "#/$defs/ReviewRecord"
+          },
+          "type": "array"
+        },
+        "reviewVersion": {
+          "const": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reviewVersion",
+        "records"
+      ],
+      "title": "ReviewFile",
+      "type": "object"
+    },
+    "ReviewKind": {
+      "enum": [
+        "content",
+        "visual",
+        "av"
+      ],
+      "type": "string"
+    },
+    "ReviewRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "audioSha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "buildId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "pass",
+            "needs-fix"
+          ],
+          "type": "string"
+        },
+        "entityIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/ReviewKind"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "overlapReasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "phraseIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "range": {
+          "$ref": "#/$defs/FrameRange"
+        },
+        "reviewedAt": {
+          "type": "string"
+        },
+        "reviewer": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "revisionId": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "buildId",
+        "revisionId",
+        "kind",
+        "range",
+        "entityIds",
+        "phraseIds",
+        "decision",
+        "notes",
+        "reviewer",
+        "reviewedAt"
+      ],
+      "title": "ReviewRecord",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ReviewFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

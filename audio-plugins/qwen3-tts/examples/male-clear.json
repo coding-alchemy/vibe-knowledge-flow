@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "providerId": "qwen3-api",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanlang_v3.1",
+  "language": "zh-CN",
+  "providerOptions": {
+    "instruction": "用标准普通话逐字读稿，不加儿化音。语气清爽、平稳，像在向同事讲一个简单的原理。重音落在关键词上，停顿短而安静，句尾利落。"
+  }
+}

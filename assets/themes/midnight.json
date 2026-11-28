@@ -1,0 +1,34 @@
+{
+  "id": "midnight",
+  "colors": {
+    "text": "#eaf0f8",
+    "muted": "#a7b7cb",
+    "panel": "#182333",
+    "accent": "#8bc8ff",
+    "clue": "#24374f"
+  },
+  "fontPaths": [
+    "assets/fonts/NotoSansSC.ttf",
+    "assets/fonts/NotoSerifSC.ttf"
+  ],
+  "lineWidth": 2,
+  "spacing": 24,
+  "background": "#0d1119",
+  "textureSeed": 47,
+  "motionDefaults": {
+    "x": 12,
+    "y": 12,
+    "width": 12,
+    "height": 12,
+    "scale": 12,
+    "rotation": 12,
+    "opacity": 12
+  },
+  "resourcePaths": [
+    "assets/fonts/NotoSansSC.ttf",
+    "assets/fonts/OFL-notosanssc.txt",
+    "assets/fonts/NotoSerifSC.ttf",
+    "assets/fonts/OFL-notoserifsc.txt",
+    "assets/fonts/sources.json"
+  ]
+}

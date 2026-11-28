@@ -1,0 +1,720 @@
+{
+  "$defs": {
+    "Camera": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "zoom": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "zoom"
+      ],
+      "title": "Camera",
+      "type": "object"
+    },
+    "FrameAction": {
+      "additionalProperties": false,
+      "properties": {
+        "durationFrames": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "ease-in-out"
+          ],
+          "type": "string"
+        },
+        "endFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entityId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "from": {
+          "type": "number"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "property": {
+          "$ref": "#/$defs/GeometryProperty"
+        },
+        "startFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "to": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "entityId",
+        "property",
+        "durationFrames",
+        "from",
+        "to",
+        "easing",
+        "startFrame",
+        "endFrame"
+      ],
+      "title": "FrameAction",
+      "type": "object"
+    },
+    "FrameVisibility": {
+      "additionalProperties": false,
+      "properties": {
+        "endFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startFrame",
+        "endFrame"
+      ],
+      "title": "FrameVisibility",
+      "type": "object"
+    },
+    "Geometry": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "opacity": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "scale": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "width": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height",
+        "scale",
+        "rotation",
+        "opacity"
+      ],
+      "title": "Geometry",
+      "type": "object"
+    },
+    "GeometryProperty": {
+      "enum": [
+        "x",
+        "y",
+        "width",
+        "height",
+        "scale",
+        "rotation",
+        "opacity"
+      ],
+      "type": "string"
+    },
+    "JsonData": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "MotionDefaults": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "opacity": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "rotation": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "scale": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "x": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "y": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height",
+        "scale",
+        "rotation",
+        "opacity"
+      ],
+      "title": "MotionDefaults",
+      "type": "object"
+    },
+    "SceneEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "assetPath": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "layer": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "parentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "semanticRole": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "type": "array"
+        },
+        "space": {
+          "enum": [
+            "world",
+            "screen"
+          ],
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "rect",
+            "path",
+            "image",
+            "group",
+            "connector"
+          ],
+          "type": "string"
+        },
+        "visible": {
+          "$ref": "#/$defs/FrameVisibility"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "semanticRole",
+        "space",
+        "layer",
+        "geometry",
+        "data",
+        "sourceRefs",
+        "visible"
+      ],
+      "title": "SceneEntity",
+      "type": "object"
+    },
+    "ScenePacket": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/FrameAction"
+          },
+          "type": "array"
+        },
+        "buildId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "cues": {
+          "items": {
+            "$ref": "#/$defs/SubtitleCue"
+          },
+          "type": "array"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/SceneEntity"
+          },
+          "type": "array"
+        },
+        "fps": {
+          "const": 30,
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "resources": {
+          "items": {
+            "$ref": "#/$defs/SceneResource"
+          },
+          "type": "array"
+        },
+        "revisionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shots": {
+          "items": {
+            "$ref": "#/$defs/SceneShot"
+          },
+          "type": "array"
+        },
+        "showSources": {
+          "type": "boolean"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceSummary"
+          },
+          "type": "array"
+        },
+        "subtitles": {
+          "$ref": "#/$defs/Subtitles"
+        },
+        "theme": {
+          "$ref": "#/$defs/Theme"
+        },
+        "totalFrames": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/UsedUnitSources"
+          },
+          "type": "array"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "buildId",
+        "revisionId",
+        "width",
+        "height",
+        "fps",
+        "totalFrames",
+        "theme",
+        "subtitles",
+        "showSources",
+        "entities",
+        "shots",
+        "actions",
+        "sources",
+        "units",
+        "cues",
+        "resources"
+      ],
+      "title": "ScenePacket",
+      "type": "object"
+    },
+    "SceneResource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "id"
+      ],
+      "title": "SceneResource",
+      "type": "object"
+    },
+    "SceneShot": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "$ref": "#/$defs/Camera"
+        },
+        "endFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entityIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "startFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "transitionStartFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unitRefs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "startFrame",
+        "endFrame",
+        "transitionStartFrame",
+        "camera",
+        "entityIds",
+        "unitRefs"
+      ],
+      "title": "SceneShot",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "endOffset": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "heading": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "sourceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "startOffset": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sourceId",
+        "sha256",
+        "heading",
+        "startOffset",
+        "endOffset"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "SourceSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "sha256"
+      ],
+      "title": "SourceSummary",
+      "type": "object"
+    },
+    "SubtitleCue": {
+      "additionalProperties": false,
+      "properties": {
+        "displayText": {
+          "type": "string"
+        },
+        "endSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "phraseId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "startSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phraseId",
+        "displayText",
+        "startSample",
+        "endSample"
+      ],
+      "title": "SubtitleCue",
+      "type": "object"
+    },
+    "Subtitles": {
+      "additionalProperties": false,
+      "properties": {
+        "burnIn": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "burnIn"
+      ],
+      "title": "Subtitles",
+      "type": "object"
+    },
+    "Theme": {
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "colors": {
+          "$ref": "#/$defs/ThemeColors"
+        },
+        "fontPaths": {
+          "items": {
+            "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "enum": [
+            "warm-paper",
+            "clear-diagram",
+            "midnight"
+          ],
+          "type": "string"
+        },
+        "lineWidth": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "motionDefaults": {
+          "$ref": "#/$defs/MotionDefaults"
+        },
+        "resourcePaths": {
+          "items": {
+            "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "spacing": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "textureSeed": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "colors",
+        "fontPaths",
+        "lineWidth",
+        "spacing",
+        "background",
+        "textureSeed",
+        "motionDefaults",
+        "resourcePaths"
+      ],
+      "title": "Theme",
+      "type": "object"
+    },
+    "ThemeColors": {
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "type": "string"
+        },
+        "clue": {
+          "type": "string"
+        },
+        "muted": {
+          "type": "string"
+        },
+        "panel": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "muted",
+        "panel",
+        "accent",
+        "clue"
+      ],
+      "title": "ThemeColors",
+      "type": "object"
+    },
+    "UsedUnitSources": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sourceRefs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sourceRefs"
+      ],
+      "title": "UsedUnitSources",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ScenePacket",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

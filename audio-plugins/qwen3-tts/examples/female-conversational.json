@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "providerId": "qwen3-api",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "anxiaolan_v3.1",
+  "language": "zh-CN",
+  "providerOptions": {
+    "instruction": "用标准普通话逐字读稿，不加儿化音。像跟熟人分享一个小发现，语气明快自然，重点轻轻带出。停顿安静，句尾自然收住。"
+  }
+}

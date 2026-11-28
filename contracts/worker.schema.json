@@ -1,0 +1,485 @@
+{
+  "$defs": {
+    "AnalyzeDrawingPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "source"
+      ],
+      "title": "AnalyzeDrawingPayload",
+      "type": "object"
+    },
+    "DrawingModule": {
+      "additionalProperties": false,
+      "properties": {
+        "dependencies": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^\\.\\.?/[^\\\\\\x00-\\x1f]+(?![\\s\\S])": {
+              "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "dependencies"
+      ],
+      "title": "DrawingModule",
+      "type": "object"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "assetPath": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        "drawingPath": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "layer": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "parentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "semanticRole": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "type": "array"
+        },
+        "space": {
+          "enum": [
+            "world",
+            "screen"
+          ],
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "rect",
+            "path",
+            "image",
+            "group",
+            "connector"
+          ],
+          "type": "string"
+        },
+        "visible": {
+          "$ref": "#/$defs/Visibility"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "semanticRole",
+        "space",
+        "layer",
+        "geometry",
+        "data",
+        "sourceRefs",
+        "visible"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "ExpandDrawingsPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "type": "array"
+        },
+        "modules": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])": {
+              "$ref": "#/$defs/DrawingModule"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "entities",
+        "modules"
+      ],
+      "title": "ExpandDrawingsPayload",
+      "type": "object"
+    },
+    "FrameRange": {
+      "additionalProperties": false,
+      "properties": {
+        "endFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startFrame",
+        "endFrame"
+      ],
+      "title": "FrameRange",
+      "type": "object"
+    },
+    "Geometry": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "opacity": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "scale": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "width": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height",
+        "scale",
+        "rotation",
+        "opacity"
+      ],
+      "title": "Geometry",
+      "type": "object"
+    },
+    "InspectLayoutPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "frames": {
+          "items": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "packetPath": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "resourcesRoot": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "packetPath",
+        "resourcesRoot",
+        "frames"
+      ],
+      "title": "InspectLayoutPayload",
+      "type": "object"
+    },
+    "JsonData": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "PhraseTimeRef": {
+      "additionalProperties": false,
+      "properties": {
+        "edge": {
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        "kind": {
+          "const": "phrase",
+          "type": "string"
+        },
+        "offsetFrames": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "phraseId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "phraseId",
+        "edge",
+        "offsetFrames"
+      ],
+      "title": "PhraseTimeRef",
+      "type": "object"
+    },
+    "RenderFramesPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "packetPath": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/FrameRange"
+        },
+        "resourcesRoot": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "packetPath",
+        "resourcesRoot",
+        "range"
+      ],
+      "title": "RenderFramesPayload",
+      "type": "object"
+    },
+    "SegmentTimeRef": {
+      "additionalProperties": false,
+      "properties": {
+        "edge": {
+          "enum": [
+            "start",
+            "audioEnd",
+            "end"
+          ],
+          "type": "string"
+        },
+        "kind": {
+          "const": "segment",
+          "type": "string"
+        },
+        "offsetFrames": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        "segmentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "segmentId",
+        "edge",
+        "offsetFrames"
+      ],
+      "title": "SegmentTimeRef",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "endOffset": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "heading": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "sourceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "startOffset": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sourceId",
+        "sha256",
+        "heading",
+        "startOffset",
+        "endOffset"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "TimeRef": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PhraseTimeRef"
+        },
+        {
+          "$ref": "#/$defs/SegmentTimeRef"
+        }
+      ]
+    },
+    "Visibility": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/TimeRef"
+        },
+        "start": {
+          "$ref": "#/$defs/TimeRef"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Visibility",
+      "type": "object"
+    },
+    "WorkerRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "enum": [
+            "analyze-drawing",
+            "expand-drawings",
+            "inspect-layout",
+            "render-frames"
+          ],
+          "type": "string"
+        },
+        "outputDir": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnalyzeDrawingPayload"
+            },
+            {
+              "$ref": "#/$defs/ExpandDrawingsPayload"
+            },
+            {
+              "$ref": "#/$defs/InspectLayoutPayload"
+            },
+            {
+              "$ref": "#/$defs/RenderFramesPayload"
+            }
+          ]
+        },
+        "protocolVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "requestId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "resultPath": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "operation",
+        "payload"
+      ],
+      "title": "WorkerRequest",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/WorkerRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

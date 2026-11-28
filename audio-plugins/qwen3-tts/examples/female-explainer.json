@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "providerId": "qwen3-api",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "loongstella_v3.1",
+  "language": "zh-CN",
+  "providerOptions": {
+    "instruction": "用标准普通话逐字读稿，不加儿化音。像在给同事解释一个现象，吐字清楚，语气从容干练。因果之间略作停顿，句尾清楚落下。"
+  }
+}

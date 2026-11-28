@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地预览 · Vibe Knowledge Flow</title>
+  <link rel="stylesheet" href="/preview/style.css">
+  <script type="module" src="/preview/client.js"></script>
+</head>
+<body>
+<header class="banner">
+  <div><div class="eyebrow">VIBE KNOWLEDGE FLOW</div><h1>构建预览与审阅</h1></div>
+  <button id="refresh" type="button">刷新工作稿与版本</button>
+</header>
+<main>
+  <section class="status" aria-label="输入与交付">
+    <p id="input-status" data-testid="input-status">正在核对工作稿及资源…</p>
+    <p id="export-status"></p>
+    <p id="notice" role="status"></p>
+  </section>
+  <div class="columns">
+    <section class="card player" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">画面与时间轴</h2>
+      <div class="fields">
+        <label>构建版本 <select id="build"></select></label>
+        <label>对照版本 <select id="compare"><option value="">关闭对照</option></select></label>
+      </div>
+      <div class="screens" id="screens">
+        <div>
+          <div class="framebox"><div id="scene"></div></div>
+          <p class="build-meta"><strong id="build-status"></strong> <span id="active-build" data-testid="active-build"></span></p>
+          <p class="build-meta" id="revision"></p>
+        </div>
+        <div id="comparison" hidden>
+          <div class="framebox"><div id="compare-scene"></div></div>
+          <p class="build-meta" data-testid="comparison-build" id="comparison-build"></p>
+          <p class="build-meta" id="comparison-status"></p>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" type="button" disabled>播放</button>
+        <label>定位帧 <input id="frame" type="range" min="0" max="0" value="0" disabled></label>
+        <output id="frame-label" for="frame">—</output>
+        <label class="check"><input type="checkbox" id="subtitles"> 显示字幕</label>
+      </div>
+      <p class="build-meta" id="range"></p>
+      <div class="fields nav">
+        <label>镜头 <select id="shots" disabled></select></label>
+        <label>关键帧 <select id="keyframes" disabled></select></label>
+      </div>
+      <details id="layout-box"><summary>布局检查</summary><ul id="layout"></ul></details>
+      <div class="theme">
+        <label>临时主题 <select id="theme" disabled></select></label>
+        <label>临时背景色 <input id="background" type="color" disabled></label>
+        <button id="cancel" type="button" disabled>取消临时样式</button>
+        <button id="apply" type="button" disabled>应用到工作稿</button>
+        <p class="build-meta" id="theme-status"></p>
+      </div>
+    </section>
+
+    <section class="card evidence" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">冻结来源</h2>
+      <label>来源定位 <select id="sources" disabled></select></label>
+      <p class="build-meta" id="source-location"></p>
+      <pre id="source-text" tabindex="0">选择引文以查看冻结的来源片段。</pre>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="review-heading">
+    <h2 id="review-heading">审阅记录</h2>
+    <p id="gate"></p>
+    <ul id="review-records" data-testid="review-records"></ul>
+    <form id="review">
+      <fieldset id="review-fields" disabled>
+        <legend>记录选中构建的审阅</legend>
+        <div class="fields">
+          <label>类型 <select id="review-kind"><option value="content">内容</option><option value="visual">视觉</option><option value="av">音画</option></select></label>
+          <label>结果 <select id="decision"><option value="pass">通过</option><option value="needs-fix">待修正</option></select></label>
+          <label>起始帧（含） <input id="review-start" type="number" required></label>
+          <label>结束帧（不含） <input id="review-end" type="number" required></label>
+          <button id="review-frame" type="button">填入当前帧</button>
+          <button id="review-range" type="button">填入构建范围</button>
+        </div>
+        <div id="overlaps"></div>
+        <div class="fields">
+          <label>审阅人 <input id="reviewer" required></label>
+          <label class="notes">备注 <textarea id="review-notes" rows="2"></textarea></label>
+          <button type="submit">保存审阅</button>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="render-heading">
+    <h2 id="render-heading">从工作稿构建</h2>
+    <form id="render" class="fields">
+      <label>起始帧（可选） <input id="render-start" type="number" min="0"></label>
+      <label>结束帧（不含） <input id="render-end" type="number" min="1"></label>
+      <label class="check"><input type="checkbox" id="render-draft"> 粗预览</label>
+      <button type="submit">开始构建</button>
+    </form>
+    <p id="render-status" role="status">两帧值均留空时构建整片。</p>
+  </section>
+</main>
+</body>
+</html>

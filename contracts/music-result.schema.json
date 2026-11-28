@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "AssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "AudioAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sampleRate": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "totalSamples": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "sampleRate",
+        "channels",
+        "totalSamples"
+      ],
+      "title": "AudioAsset",
+      "type": "object"
+    },
+    "MusicAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "$ref": "#/$defs/AudioAsset"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AssetRef"
+        }
+      },
+      "required": [
+        "audio",
+        "provenance"
+      ],
+      "title": "MusicAsset",
+      "type": "object"
+    },
+    "MusicResult": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "$ref": "#/$defs/AudioAsset"
+        },
+        "credits": {
+          "$ref": "#/$defs/AssetRef"
+        },
+        "schemaVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "usedAssets": {
+          "items": {
+            "$ref": "#/$defs/MusicAsset"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "audio",
+        "credits",
+        "usedAssets"
+      ],
+      "title": "MusicResult",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/MusicResult",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,5 @@
+# Hash-bound source fixture retains its intentional BOM and CRLF bytes.
+tests/fixtures/refactor/source.md -text whitespace=cr-at-eol
+tests/fixtures/refactor/*.json text eol=lf
+tests/fixtures/refactor/baseline/*.json text eol=lf
+contracts/* text eol=lf

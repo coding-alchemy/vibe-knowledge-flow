@@ -1,0 +1,336 @@
+{
+  "$defs": {
+    "AnchorEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "audioSha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PhraseAnchor"
+          },
+          "type": "array"
+        },
+        "phraseContentSha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/AssetRef"
+        }
+      },
+      "required": [
+        "audioSha256",
+        "phraseContentSha256",
+        "items",
+        "provenance"
+      ],
+      "title": "AnchorEvidence",
+      "type": "object"
+    },
+    "AssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "AudioAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sampleRate": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "totalSamples": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "sampleRate",
+        "channels",
+        "totalSamples"
+      ],
+      "title": "AudioAsset",
+      "type": "object"
+    },
+    "Capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "backgroundMusic": {
+          "type": "boolean"
+        },
+        "recordedNarration": {
+          "type": "boolean"
+        },
+        "soundEffects": {
+          "type": "boolean"
+        },
+        "speechSynthesis": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "speechSynthesis",
+        "recordedNarration",
+        "backgroundMusic",
+        "soundEffects"
+      ],
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "JsonData": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NarrationBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "$ref": "#/$defs/AnchorEvidence"
+        },
+        "audio": {
+          "$ref": "#/$defs/AudioAsset"
+        },
+        "phraseContentSha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "phraseIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "segmentId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio",
+        "phraseContentSha256",
+        "segmentId",
+        "phraseIds"
+      ],
+      "title": "NarrationBinding",
+      "type": "object"
+    },
+    "Phrase": {
+      "additionalProperties": false,
+      "properties": {
+        "critical": {
+          "type": "boolean"
+        },
+        "displayText": {
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "speechText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "displayText",
+        "speechText",
+        "critical"
+      ],
+      "title": "Phrase",
+      "type": "object"
+    },
+    "PhraseAnchor": {
+      "additionalProperties": false,
+      "properties": {
+        "endSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "phraseId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "startSample": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phraseId",
+        "startSample",
+        "endSample"
+      ],
+      "title": "PhraseAnchor",
+      "type": "object"
+    },
+    "SpeechRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "phrases": {
+          "items": {
+            "$ref": "#/$defs/Phrase"
+          },
+          "type": "array"
+        },
+        "segmentId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "voicePresetRef": {
+          "$ref": "#/$defs/AssetRef"
+        }
+      },
+      "required": [
+        "segmentId",
+        "phrases",
+        "language"
+      ],
+      "title": "SpeechRequest",
+      "type": "object"
+    },
+    "SpeechResult": {
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "$ref": "#/$defs/AnchorEvidence"
+        },
+        "audio": {
+          "$ref": "#/$defs/AudioAsset"
+        },
+        "phraseContentSha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio",
+        "phraseContentSha256"
+      ],
+      "title": "SpeechResult",
+      "type": "object"
+    },
+    "VoicePreset": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "providerId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "providerOptions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        "schemaVersion": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "voice": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "providerId",
+        "model",
+        "voice",
+        "language",
+        "providerOptions"
+      ],
+      "title": "VoicePreset",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

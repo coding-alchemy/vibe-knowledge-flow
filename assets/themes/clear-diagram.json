@@ -1,0 +1,34 @@
+{
+  "id": "clear-diagram",
+  "colors": {
+    "text": "#172c43",
+    "muted": "#42566c",
+    "panel": "#eff6ff",
+    "accent": "#155bb5",
+    "clue": "#c8e4ff"
+  },
+  "fontPaths": [
+    "assets/fonts/NotoSansSC.ttf",
+    "assets/fonts/NotoSerifSC.ttf"
+  ],
+  "lineWidth": 3,
+  "spacing": 24,
+  "background": "#ffffff",
+  "textureSeed": 47,
+  "motionDefaults": {
+    "x": 12,
+    "y": 12,
+    "width": 12,
+    "height": 12,
+    "scale": 12,
+    "rotation": 12,
+    "opacity": 12
+  },
+  "resourcePaths": [
+    "assets/fonts/NotoSansSC.ttf",
+    "assets/fonts/OFL-notosanssc.txt",
+    "assets/fonts/NotoSerifSC.ttf",
+    "assets/fonts/OFL-notoserifsc.txt",
+    "assets/fonts/sources.json"
+  ]
+}

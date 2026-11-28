@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibe-knowledge-flow"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.12,<3", "markdown-it-py>=4,<5"]
+
+[project.scripts]
+vkf = "vkf.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1,<2", "pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["src", "tests/python"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]

@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "AnalyzeDrawingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "specifiers": {
+          "items": {
+            "pattern": "^\\.\\.?/[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "specifiers"
+      ],
+      "title": "AnalyzeDrawingResult",
+      "type": "object"
+    },
+    "AssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "deficitFrames": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "message": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "path",
+        "message",
+        "ids"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "ExpandDrawingsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonData"
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "entities"
+      ],
+      "title": "ExpandDrawingsResult",
+      "type": "object"
+    },
+    "FrameDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "deficitFrames": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "frame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "message": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "path",
+        "message",
+        "ids",
+        "frame"
+      ],
+      "title": "FrameDiagnostic",
+      "type": "object"
+    },
+    "FrameRange": {
+      "additionalProperties": false,
+      "properties": {
+        "endFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startFrame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startFrame",
+        "endFrame"
+      ],
+      "title": "FrameRange",
+      "type": "object"
+    },
+    "FramesResult": {
+      "additionalProperties": false,
+      "properties": {
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/RenderedFrame"
+          },
+          "type": "array"
+        },
+        "range": {
+          "$ref": "#/$defs/FrameRange"
+        }
+      },
+      "required": [
+        "range",
+        "frames"
+      ],
+      "title": "FramesResult",
+      "type": "object"
+    },
+    "JsonData": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "LayoutReport": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/FrameDiagnostic"
+          },
+          "type": "array"
+        },
+        "sampledFrames": {
+          "items": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sampledFrames",
+        "diagnostics"
+      ],
+      "title": "LayoutReport",
+      "type": "object"
+    },
+    "RenderedFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "$ref": "#/$defs/AssetRef"
+        },
+        "frame": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frame",
+        "asset"
+      ],
+      "title": "RenderedFrame",
+      "type": "object"
+    },
+    "WorkerResult": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "type": "array"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "outputRefs": {
+          "items": {
+            "$ref": "#/$defs/AssetRef"
+          },
+          "type": "array"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnalyzeDrawingResult"
+            },
+            {
+              "$ref": "#/$defs/ExpandDrawingsResult"
+            },
+            {
+              "$ref": "#/$defs/LayoutReport"
+            },
+            {
+              "$ref": "#/$defs/FramesResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protocolVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "requestId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "ok",
+        "diagnostics",
+        "outputRefs",
+        "payload"
+      ],
+      "title": "WorkerResult",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/WorkerResult",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

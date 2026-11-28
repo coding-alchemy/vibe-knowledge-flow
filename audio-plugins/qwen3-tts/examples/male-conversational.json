@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "providerId": "qwen3-api",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longshuo_v3.1",
+  "language": "zh-CN",
+  "providerOptions": {
+    "instruction": "用标准普通话逐字读稿，不加儿化音。像私下和熟同事交流经验，语气亲近、平实，稍微放松。把重音落在具体细节上，最后一句像随口提醒。句间安静，换气轻，句尾及时收住。"
+  }
+}

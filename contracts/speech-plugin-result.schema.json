@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "AdapterError": {
+      "enum": [
+        "unsupported",
+        "authentication",
+        "not-submitted",
+        "failed",
+        "unknown",
+        "invalid"
+      ],
+      "type": "string"
+    },
+    "JsonData": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "PluginResult": {
+      "additionalProperties": false,
+      "properties": {
+        "audioFile": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "audioProtocolVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "description": {
+          "$ref": "#/$defs/ProviderDescription"
+        },
+        "error": {
+          "$ref": "#/$defs/AdapterError"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "operation": {
+          "enum": [
+            "describe",
+            "synthesize"
+          ],
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        "requestFingerprint": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "requestId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "timingFile": {
+          "pattern": "^(?!/|[A-Za-z][A-Za-z0-9+.-]*:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\x00-\\x1f]+(?![\\s\\S])",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audioProtocolVersion",
+        "requestId",
+        "operation",
+        "ok"
+      ],
+      "title": "PluginResult",
+      "type": "object"
+    },
+    "ProviderDescription": {
+      "additionalProperties": false,
+      "properties": {
+        "implementationId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "maxCharacters": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "modelVersion": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "parameters": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "providerId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "timing": {
+          "enum": [
+            "none",
+            "provider"
+          ],
+          "type": "string"
+        },
+        "voices": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "providerId",
+        "implementationId",
+        "model",
+        "languages",
+        "voices",
+        "parameters",
+        "maxCharacters",
+        "timing"
+      ],
+      "title": "ProviderDescription",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/PluginResult",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

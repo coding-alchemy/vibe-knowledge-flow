@@ -1,0 +1,590 @@
+{
+  "pageType": "diagram",
+  "background": {
+    "type": "solid",
+    "color": "$paper"
+  },
+  "notes": "音频可用后可以交付 WAV。影片采用另核短语锚点与实际定稿。",
+  "elements": [
+    {
+      "elementId": "heading",
+      "elementType": "text",
+      "bounds": [
+        48,
+        28,
+        984,
+        61
+      ],
+      "content": {
+        "text": "语音准备与影片采用",
+        "style": "$title",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "header-rule",
+      "elementType": "line",
+      "bounds": [
+        48,
+        104,
+        984,
+        1
+      ],
+      "viewBox": [
+        984,
+        1
+      ],
+      "points": "0,0 984,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 1.4,
+        "color": "$rule"
+      },
+      "arrow": [
+        null,
+        null
+      ]
+    },
+    {
+      "elementId": "prepare-to-audio",
+      "elementType": "line",
+      "bounds": [
+        195,
+        247,
+        38,
+        1
+      ],
+      "viewBox": [
+        38,
+        1
+      ],
+      "points": "0,0 38,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "audio-to-anchor",
+      "elementType": "line",
+      "bounds": [
+        380,
+        247,
+        142,
+        1
+      ],
+      "viewBox": [
+        142,
+        1
+      ],
+      "points": "0,0 142,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "audio-to-wav",
+      "elementType": "line",
+      "bounds": [
+        436,
+        155,
+        75,
+        92
+      ],
+      "viewBox": [
+        75,
+        92
+      ],
+      "points": "0,92 0,0 75,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "anchor-to-bind",
+      "elementType": "line",
+      "bounds": [
+        676,
+        247,
+        101,
+        1
+      ],
+      "viewBox": [
+        101,
+        1
+      ],
+      "points": "0,0 101,0",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 3,
+        "color": "$track"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "audio-unavailable",
+      "elementType": "line",
+      "bounds": [
+        308,
+        293,
+        1,
+        74
+      ],
+      "viewBox": [
+        1,
+        74
+      ],
+      "points": "0,0 0,74",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2,
+        "color": "$amber"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "anchor-unavailable",
+      "elementType": "line",
+      "bounds": [
+        600,
+        293,
+        1,
+        74
+      ],
+      "viewBox": [
+        1,
+        74
+      ],
+      "points": "0,0 0,74",
+      "curve": "sharp",
+      "border": {
+        "style": "solid",
+        "width": 2,
+        "color": "$amber"
+      },
+      "arrow": [
+        null,
+        "stealth"
+      ]
+    },
+    {
+      "elementId": "audio-decision",
+      "elementType": "shape",
+      "bounds": [
+        234,
+        200,
+        148,
+        94
+      ],
+      "shapeName": "diamond",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$quiet"
+      }
+    },
+    {
+      "elementId": "anchor-decision",
+      "elementType": "shape",
+      "bounds": [
+        522,
+        200,
+        156,
+        94
+      ],
+      "shapeName": "diamond",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$quiet"
+      }
+    },
+    {
+      "elementId": "wav-panel",
+      "elementType": "shape",
+      "bounds": [
+        521,
+        125,
+        332,
+        61
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$panel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$rule"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "binding-panel",
+      "elementType": "shape",
+      "bounds": [
+        788,
+        201,
+        244,
+        92
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$mintPanel"
+      },
+      "border": {
+        "style": "solid",
+        "width": 1.7,
+        "color": "$track"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "failure-panel",
+      "elementType": "shape",
+      "bounds": [
+        184,
+        380,
+        248,
+        57
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$amberPanel"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "evidence-panel",
+      "elementType": "shape",
+      "bounds": [
+        469,
+        380,
+        263,
+        57
+      ],
+      "shapeName": "roundRect",
+      "fill": {
+        "type": "solid",
+        "color": "$amberPanel"
+      },
+      "adjustments": [
+        7500
+      ]
+    },
+    {
+      "elementId": "audio-fork",
+      "elementType": "shape",
+      "bounds": [
+        431,
+        242,
+        10,
+        10
+      ],
+      "shapeName": "ellipse",
+      "fill": {
+        "type": "solid",
+        "color": "$track"
+      }
+    },
+    {
+      "elementId": "prepare-title",
+      "elementType": "text",
+      "bounds": [
+        48,
+        202,
+        155,
+        40
+      ],
+      "content": {
+        "text": "准备语音",
+        "style": "$heading",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "prepare-detail",
+      "elementType": "text",
+      "bounds": [
+        48,
+        251,
+        177,
+        31
+      ],
+      "content": {
+        "text": "合成 · 导入 · 复用",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "audio-text",
+      "elementType": "text",
+      "bounds": [
+        244,
+        227,
+        128,
+        39
+      ],
+      "content": {
+        "text": "音频就绪？",
+        "style": "$decision",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "anchor-text",
+      "elementType": "text",
+      "bounds": [
+        536,
+        227,
+        128,
+        39
+      ],
+      "content": {
+        "text": "锚点有效？",
+        "style": "$decision",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "ready-tag",
+      "elementType": "text",
+      "bounds": [
+        385,
+        255,
+        135,
+        35
+      ],
+      "content": {
+        "text": "audioReady",
+        "style": "$code",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "timing-tag",
+      "elementType": "text",
+      "bounds": [
+        668,
+        207,
+        117,
+        29
+      ],
+      "content": {
+        "text": "timingReady",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false,
+        "color": "$lightTrack"
+      }
+    },
+    {
+      "elementId": "wav-title",
+      "elementType": "text",
+      "bounds": [
+        542,
+        133,
+        290,
+        44
+      ],
+      "content": {
+        "text": "直接试听或交付 WAV",
+        "style": "$heading",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "bind-title",
+      "elementType": "text",
+      "bounds": [
+        812,
+        212,
+        190,
+        37
+      ],
+      "content": {
+        "text": "绑定旁白",
+        "style": "$result",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "bind-detail",
+      "elementType": "text",
+      "bounds": [
+        812,
+        255,
+        205,
+        29
+      ],
+      "content": {
+        "text": "核对定稿 · CAS 保存",
+        "style": "$label",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false,
+        "color": "$secondary"
+      }
+    },
+    {
+      "elementId": "audio-no",
+      "elementType": "text",
+      "bounds": [
+        321,
+        315,
+        34,
+        32
+      ],
+      "content": {
+        "text": "否",
+        "style": "$amber",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "anchor-no",
+      "elementType": "text",
+      "bounds": [
+        614,
+        315,
+        34,
+        32
+      ],
+      "content": {
+        "text": "否",
+        "style": "$amber",
+        "align": [
+          "left",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "failure-text",
+      "elementType": "text",
+      "bounds": [
+        196,
+        389,
+        224,
+        38
+      ],
+      "content": {
+        "text": "返回状态和诊断",
+        "style": "$amber",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    },
+    {
+      "elementId": "evidence-text",
+      "elementType": "text",
+      "bounds": [
+        481,
+        389,
+        239,
+        38
+      ],
+      "content": {
+        "text": "保留 WAV，补时间证据",
+        "style": "$amber",
+        "align": [
+          "center",
+          "middle"
+        ],
+        "wrap": false
+      }
+    }
+  ]
+}

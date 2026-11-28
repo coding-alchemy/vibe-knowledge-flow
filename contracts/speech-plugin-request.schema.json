@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "JsonData": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "PluginRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "audioProtocolVersion": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "endpoint": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "describe",
+            "synthesize"
+          ],
+          "type": "string"
+        },
+        "outputDir": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "preset": {
+          "$ref": "#/$defs/VoicePreset"
+        },
+        "requestFingerprint": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "requestId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "resultPath": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "requestId",
+        "operation",
+        "preset",
+        "endpoint",
+        "outputDir",
+        "resultPath"
+      ],
+      "title": "PluginRequest",
+      "type": "object"
+    },
+    "VoicePreset": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "providerId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "providerOptions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonData"
+          },
+          "type": "object"
+        },
+        "schemaVersion": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "voice": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "providerId",
+        "model",
+        "voice",
+        "language",
+        "providerOptions"
+      ],
+      "title": "VoicePreset",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/PluginRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

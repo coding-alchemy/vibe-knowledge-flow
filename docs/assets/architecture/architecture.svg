@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1260" viewBox="0 0 1600 1260">
+<rect width="1600" height="1260" fill="#F6F8FA"/>
+<text id="title" x="72" y="79.55000000000001" font-family="Arial, Heiti SC, sans-serif" font-size="42" font-weight="700" fill="#172E3B" text-anchor="start">
+<tspan x="72" dy="0">独立能力，按需组成知识短片</tspan>
+</text>
+<text id="subtitle" x="74" y="122.5" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="74" dy="0">Vibe Knowledge Flow · 当前实现架构</tspan>
+</text>
+<rect id="agent-band" x="72" y="164" width="1456" height="144" fill="#E4F2EE"/>
+<rect id="agent-marker" x="72" y="164" width="7" height="144" fill="#147568"/>
+<text id="agent-title" x="103" y="209.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#147568" text-anchor="start">
+<tspan x="103" dy="0">工作流 / 宿主 Agent</tspan>
+</text>
+<text id="agent-name" x="560" y="208.325" font-family="Arial, Heiti SC, sans-serif" font-size="23" font-weight="400" fill="#172E3B" text-anchor="start">
+<tspan x="560" dy="0">vibe-knowledge-flow：按需求选择入口与采用结果</tspan>
+</text>
+<text id="skills" x="103" y="261.325" font-family="Arial, Heiti SC, sans-serif" font-size="23" font-weight="400" fill="#172E3B" text-anchor="start">
+<tspan x="103" dy="0">内容理解  ·  解释与分镜  ·  视觉表达  ·  语音制作  ·  BGM  ·  视频制作</tspan>
+</text>
+<text id="cap-label" x="74" y="362.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#172E3B" text-anchor="start">
+<tspan x="74" dy="0">Python 能力 · API / CLI 可由其他 Skill 或工具独立调用</tspan>
+</text>
+<rect id="authoring-block" x="72" y="398" width="700" height="207" fill="#FFFFFF" stroke="#CCD9E1" stroke-width="1.5"/>
+<rect id="authoring-marker" x="72" y="398" width="6" height="207" fill="#245D8A"/>
+<text id="sources" x="100" y="441.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#245D8A" text-anchor="start">
+<tspan x="100" dy="0">sources</tspan>
+</text>
+<text id="source-output" x="300" y="440.325" font-family="Arial, Heiti SC, sans-serif" font-size="23" font-weight="400" fill="#172E3B" text-anchor="start">
+<tspan x="300" dy="0">固定来源、图片与引用</tspan>
+</text>
+<polyline id="authoring-divider" points="100,468 742,468" fill="none" stroke="#CCD9E1" stroke-width="2.4"/>
+<text id="authoring" x="100" y="513.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#245D8A" text-anchor="start">
+<tspan x="100" dy="0">authoring</tspan>
+</text>
+<text id="authoring-output" x="300" y="511.775" font-family="Arial, Heiti SC, sans-serif" font-size="21" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="300" dy="0">内容 / 解释 / 分镜 / 视觉工作稿</tspan>
+</text>
+<text id="authoring-note" x="100" y="570.5" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="100" dy="0">Agent 创作；Python 校验、导出与保存产物</tspan>
+</text>
+<rect id="audio-block" x="826" y="398" width="702" height="207" fill="#FFFFFF" stroke="#CCD9E1" stroke-width="1.5"/>
+<rect id="audio-marker" x="826" y="398" width="6" height="207" fill="#245D8A"/>
+<text id="audio" x="854" y="441.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#245D8A" text-anchor="start">
+<tspan x="854" dy="0">audio</tspan>
+</text>
+<text id="audio-output" x="1015" y="440.325" font-family="Arial, Heiti SC, sans-serif" font-size="23" font-weight="400" fill="#172E3B" text-anchor="start">
+<tspan x="1015" dy="0">音频候选 + 时间证据</tspan>
+</text>
+<polyline id="audio-divider" points="854,468 1498,468" fill="none" stroke="#CCD9E1" stroke-width="2.4"/>
+<text id="music" x="854" y="513.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#245D8A" text-anchor="start">
+<tspan x="854" dy="0">music</tspan>
+</text>
+<text id="music-output" x="1015" y="512.325" font-family="Arial, Heiti SC, sans-serif" font-size="23" font-weight="400" fill="#172E3B" text-anchor="start">
+<tspan x="1015" dy="0">音乐资产 / 音乐床 / 署名</tspan>
+</text>
+<text id="audio-note" x="854" y="570.5" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="854" dy="0">语音提供方可替换；语音与 BGM 可独立交付</tspan>
+</text>
+<polyline id="left-adoption" points="422,605 422,650 800,650" fill="none" stroke="#147568" stroke-width="2.4"/>
+<polyline id="right-adoption" points="1177,605 1177,650 800,650" fill="none" stroke="#147568" stroke-width="2.4"/>
+<polyline id="adoption-down" points="800,650 800,719" fill="none" stroke="#147568" stroke-width="2.4"/>
+<polygon points="800.0,719.0 804.5,710.0 795.5,710.0" fill="#147568"/>
+<rect id="adoption-caption-bg" x="464" y="630" width="672" height="40" fill="#F6F8FA"/>
+<text id="adoption-caption" x="800.0" y="655.5" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#147568" text-anchor="middle">
+<tspan x="800.0" dy="0">project：明确采用 → materialize / adopt / save</tspan>
+</text>
+<rect id="film" x="505" y="721" width="590" height="137" fill="#172E3B"/>
+<text id="film-title" x="800.0" y="776.55" font-family="Arial, Heiti SC, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+<tspan x="800.0" dy="0">film.json</tspan>
+</text>
+<text id="film-subtitle" x="800.0" y="819.5" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#FFFFFF" text-anchor="middle">
+<tspan x="800.0" dy="0">唯一可编辑成片定义 · 项目锁 + CAS</tspan>
+</text>
+<text id="standalone-note" x="80" y="772.3" font-family="Arial, Heiti SC, sans-serif" font-size="22" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="80" dy="0">独立结果可直接交付</tspan>
+<tspan x="80" dy="27.5">制作成片时才进入工程</tspan>
+</text>
+<text id="existing-film-note" x="1144" y="772.3" font-family="Arial, Heiti SC, sans-serif" font-size="22" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="1144" dy="0">已有 Film 可直接制作</tspan>
+<tspan x="1144" dy="27.5">无需重跑全部创作步骤</tspan>
+</text>
+<polyline id="film-to-build" points="800,858 800,892 290,892 290,942" fill="none" stroke="#147568" stroke-width="2.4"/>
+<polygon points="290.0,942.0 294.5,933.0 285.5,933.0" fill="#147568"/>
+<text id="production-label" x="72" y="926.5" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#147568" text-anchor="start">
+<tspan x="72" dy="0">确定性制作与交付</tspan>
+</text>
+<rect id="build" x="72" y="948" width="436" height="146" fill="#EAF1F8"/>
+<text id="build-title" x="97" y="989.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#245D8A" text-anchor="start">
+<tspan x="97" dy="0">build + timeline</tspan>
+</text>
+<text id="build-desc" x="97" y="1037.0" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="97" dy="0">冻结输入与运行代码</tspan>
+<tspan x="97" dy="25.0">编译时间轴 · 缓存 · 恢复</tspan>
+</text>
+<polyline id="build-render" points="508,1021 553,1021" fill="none" stroke="#245D8A" stroke-width="2.4"/>
+<polygon points="553.0,1021.0 544.0,1016.5 544.0,1025.5" fill="#245D8A"/>
+<rect id="renderer" x="566" y="948" width="436" height="146" fill="#EAF1F8"/>
+<text id="renderer-title" x="591" y="989.15" font-family="Arial, Heiti SC, sans-serif" font-size="26" font-weight="700" fill="#245D8A" text-anchor="start">
+<tspan x="591" dy="0">TypeScript + Chromium</tspan>
+</text>
+<text id="renderer-desc" x="591" y="1037.0" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="591" dy="0">共享场景与字幕渲染</tspan>
+<tspan x="591" dy="25.0">预览 · 正式出帧 · 布局检查</tspan>
+</text>
+<polyline id="render-delivery" points="1002,1021 1047,1021" fill="none" stroke="#245D8A" stroke-width="2.4"/>
+<polygon points="1047.0,1021.0 1038.0,1016.5 1038.0,1025.5" fill="#245D8A"/>
+<rect id="delivery" x="1060" y="948" width="468" height="146" fill="#E4F2EE"/>
+<text id="delivery-title" x="1085" y="989.425" font-family="Arial, Heiti SC, sans-serif" font-size="27" font-weight="700" fill="#147568" text-anchor="start">
+<tspan x="1085" dy="0">审阅 → delivery</tspan>
+</text>
+<text id="delivery-desc" x="1085" y="1037.0" font-family="Arial, Heiti SC, sans-serif" font-size="20" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="1085" dy="0">内容 / 视觉 / 音画门槛</tspan>
+<tspan x="1085" dy="25.0">导出媒体与不可变便携包</tspan>
+</text>
+<polyline id="footer-rule" points="72,1134 1528,1134" fill="none" stroke="#CCD9E1" stroke-width="2.4"/>
+<text id="portable" x="74" y="1179.325" font-family="Arial, Heiti SC, sans-serif" font-size="23" font-weight="400" fill="#172E3B" text-anchor="start">
+<tspan x="74" dy="0">便携重渲：冻结输入 + 运行代码 + 锁定依赖 + 资源 + 审阅证据</tspan>
+</text>
+<text id="footer" x="74" y="1219.225" font-family="Arial, Heiti SC, sans-serif" font-size="19" font-weight="400" fill="#506777" text-anchor="start">
+<tspan x="74" dy="0">图中箭头表示结果流转；独立能力无需执行整条工作流。自动检查不替代实际观看与正式审阅。</tspan>
+</text>
+</svg>

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "projectId": "silent-refactor",
+  "settings": {
+    "width": 960,
+    "height": 540,
+    "fps": 30,
+    "language": "zh-CN",
+    "themeId": "warm-paper",
+    "voice": {
+      "provider": "minimax",
+      "model": "speech-2.6-hd",
+      "voiceId": "Chinese (Mandarin)_Warm_Bestie",
+      "speed": 1
+    },
+    "subtitles": {
+      "burnIn": true
+    },
+    "showSources": true
+  },
+  "sources": [
+    {
+      "id": "synthetic-source",
+      "originalPath": "source.md",
+      "snapshotPath": "source.md",
+      "sha256": "0e394d9128bd66ffc6f90643a6404b07d7347436614c4588a665d5212a6ba247",
+      "imagePaths": []
+    }
+  ],
+  "units": [
+    {
+      "id": "circle",
+      "question": "圆片在哪里？",
+      "prerequisites": [],
+      "claim": "圆片",
+      "claimType": "source-fact",
+      "sourceRefs": [
+        {
+          "sourceId": "synthetic-source",
+          "sha256": "0e394d9128bd66ffc6f90643a6404b07d7347436614c4588a665d5212a6ba247",
+          "heading": [
+            "合成示例"
+          ],
+          "startOffset": 10,
+          "endOffset": 15
+        }
+      ],
+      "example": "",
+      "conditions": [],
+      "visualEvidence": [
+        "token"
+      ],
+      "used": true
+    }
+  ],
+  "segments": [
+    {
+      "kind": "silence",
+      "id": "first",
+      "unitRefs": [
+        "circle"
+      ],
+      "durationFrames": 30
+    },
+    {
+      "kind": "silence",
+      "id": "second",
+      "unitRefs": [
+        "circle"
+      ],
+      "durationFrames": 30
+    }
+  ],
+  "entities": [
+    {
+      "id": "group",
+      "type": "group",
+      "semanticRole": "group",
+      "space": "world",
+      "layer": 0,
+      "geometry": {
+        "x": 140,
+        "y": 170,
+        "width": 0,
+        "height": 0,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "data": {},
+      "sourceRefs": [],
+      "visible": {
+        "start": {
+          "kind": "segment",
+          "segmentId": "first",
+          "edge": "start",
+          "offsetFrames": 0
+        },
+        "end": {
+          "kind": "segment",
+          "segmentId": "second",
+          "edge": "end",
+          "offsetFrames": 0
+        }
+      }
+    },
+    {
+      "id": "token",
+      "type": "rect",
+      "semanticRole": "token",
+      "space": "world",
+      "layer": 0,
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 125,
+        "height": 65,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "data": {
+        "colorRole": "clue"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "synthetic-source",
+          "sha256": "0e394d9128bd66ffc6f90643a6404b07d7347436614c4588a665d5212a6ba247",
+          "heading": [
+            "合成示例"
+          ],
+          "startOffset": 10,
+          "endOffset": 15
+        }
+      ],
+      "visible": {
+        "start": {
+          "kind": "segment",
+          "segmentId": "first",
+          "edge": "start",
+          "offsetFrames": 0
+        },
+        "end": {
+          "kind": "segment",
+          "segmentId": "second",
+          "edge": "end",
+          "offsetFrames": 0
+        }
+      },
+      "parentId": "group"
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "semanticRole": "label",
+      "space": "world",
+      "layer": 2,
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 40,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "data": {
+        "text": "圆片",
+        "fontSize": 30,
+        "attachTo": "token",
+        "labelOffset": {
+          "x": 0,
+          "y": -48
+        }
+      },
+      "sourceRefs": [],
+      "visible": {
+        "start": {
+          "kind": "segment",
+          "segmentId": "first",
+          "edge": "start",
+          "offsetFrames": 0
+        },
+        "end": {
+          "kind": "segment",
+          "segmentId": "second",
+          "edge": "end",
+          "offsetFrames": 0
+        }
+      }
+    },
+    {
+      "id": "target",
+      "type": "rect",
+      "semanticRole": "target",
+      "space": "world",
+      "layer": 0,
+      "geometry": {
+        "x": 605,
+        "y": 230,
+        "width": 130,
+        "height": 80,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "data": {
+        "colorRole": "panel"
+      },
+      "sourceRefs": [],
+      "visible": {
+        "start": {
+          "kind": "segment",
+          "segmentId": "first",
+          "edge": "start",
+          "offsetFrames": 0
+        },
+        "end": {
+          "kind": "segment",
+          "segmentId": "second",
+          "edge": "end",
+          "offsetFrames": 0
+        }
+      }
+    },
+    {
+      "id": "link",
+      "type": "connector",
+      "semanticRole": "link",
+      "space": "world",
+      "layer": 1,
+      "geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "data": {
+        "fromId": "token",
+        "toId": "target",
+        "colorRole": "accent"
+      },
+      "sourceRefs": [],
+      "visible": {
+        "start": {
+          "kind": "segment",
+          "segmentId": "first",
+          "edge": "start",
+          "offsetFrames": 0
+        },
+        "end": {
+          "kind": "segment",
+          "segmentId": "second",
+          "edge": "end",
+          "offsetFrames": 0
+        }
+      }
+    },
+    {
+      "id": "boundary",
+      "type": "text",
+      "semanticRole": "boundary",
+      "space": "world",
+      "layer": 2,
+      "geometry": {
+        "x": 560,
+        "y": 385,
+        "width": 250,
+        "height": 50,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 1
+      },
+      "data": {
+        "text": "位置已稳定",
+        "fontSize": 28
+      },
+      "sourceRefs": [],
+      "visible": {
+        "start": {
+          "kind": "segment",
+          "segmentId": "first",
+          "edge": "start",
+          "offsetFrames": 24
+        },
+        "end": {
+          "kind": "segment",
+          "segmentId": "second",
+          "edge": "start",
+          "offsetFrames": 8
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "opening",
+      "unitRefs": [
+        "circle"
+      ],
+      "purpose": "定位圆片",
+      "start": {
+        "kind": "segment",
+        "segmentId": "first",
+        "edge": "start",
+        "offsetFrames": 0
+      },
+      "end": {
+        "kind": "segment",
+        "segmentId": "second",
+        "edge": "start",
+        "offsetFrames": 0
+      },
+      "entityIds": [
+        "group",
+        "target",
+        "link",
+        "boundary"
+      ],
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "transitionFrames": 0,
+      "enterIntent": "寻找圆片",
+      "exitIntent": "辨别位置",
+      "observation": [
+        {
+          "afterActionId": "move-group",
+          "before": {
+            "kind": "segment",
+            "segmentId": "first",
+            "edge": "end",
+            "offsetFrames": 0
+          },
+          "frames": 9
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "unitRefs": [
+        "circle"
+      ],
+      "purpose": "定位圆片",
+      "start": {
+        "kind": "segment",
+        "segmentId": "second",
+        "edge": "start",
+        "offsetFrames": 0
+      },
+      "end": {
+        "kind": "segment",
+        "segmentId": "second",
+        "edge": "end",
+        "offsetFrames": 0
+      },
+      "entityIds": [
+        "group",
+        "target",
+        "link",
+        "boundary"
+      ],
+      "camera": {
+        "x": 12,
+        "y": 10,
+        "zoom": 1.05
+      },
+      "transitionFrames": 6,
+      "enterIntent": "寻找圆片",
+      "exitIntent": "辨别位置",
+      "observation": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "move-group",
+      "entityId": "group",
+      "property": "x",
+      "start": {
+        "kind": "segment",
+        "segmentId": "first",
+        "edge": "start",
+        "offsetFrames": 4
+      },
+      "durationFrames": 10,
+      "from": 140,
+      "to": 305,
+      "easing": "ease-in-out"
+    }
+  ],
+  "tracks": []
+}

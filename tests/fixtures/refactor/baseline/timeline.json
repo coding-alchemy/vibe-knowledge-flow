@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "sampleRate": 48000,
+  "totalFrames": 60,
+  "totalSamples": 96000,
+  "segments": [
+    {
+      "id": "first",
+      "startSample": 0,
+      "audioEndSample": 0,
+      "endSample": 48000
+    },
+    {
+      "id": "second",
+      "startSample": 48000,
+      "audioEndSample": 48000,
+      "endSample": 96000
+    }
+  ],
+  "shots": [
+    {
+      "id": "opening",
+      "startFrame": 0,
+      "endFrame": 30,
+      "transitionStartFrame": 0,
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "result",
+      "startFrame": 30,
+      "endFrame": 60,
+      "transitionStartFrame": 24,
+      "camera": {
+        "x": 12,
+        "y": 10,
+        "zoom": 1.05
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "move-group",
+      "entityId": "group",
+      "property": "x",
+      "start": {
+        "kind": "segment",
+        "segmentId": "first",
+        "edge": "start",
+        "offsetFrames": 4
+      },
+      "durationFrames": 10,
+      "from": 140,
+      "to": 305,
+      "easing": "ease-in-out",
+      "startFrame": 4,
+      "endFrame": 14,
+      "roundingErrorSamples": 0
+    }
+  ],
+  "cues": [],
+  "sounds": []
+}
