@@ -4,7 +4,7 @@
 
 ## 来源
 
-以下示例使用唯一目录，方便在已有工程旁试跑。
+已有[固定来源包](../../vibe-content/references/sources-and-analysis.md#固定来源)时，直接按[接入独立素材](#接入独立素材)采用。手头是原 Markdown 时可用 `import` 登记到 Film。以下为独立的合成示例。
 
 ```sh
 mkdir -p projects
@@ -21,28 +21,35 @@ uv run --locked --no-sync vkf import "$project" "$project/inputs/source.md"
 
 ## 接入独立素材
 
-核验任务结果及依赖，再采用明确选定的来源、视觉和音乐。
+新工程先执行 `uv run --locked --no-sync vkf init "$project"`。按需执行以下命令，核对返回的工程内引用。`materialize` 只迁入和核验资源，采用的记录还要合并到 Film。
 
 ```sh
 uv run --locked --no-sync vkf materialize sources "$project" --task-dir "$task" --from "$task/bundle.json"
 uv run --locked --no-sync vkf materialize visual "$project" --task-dir "$visual_task" --from "$visual_task/result.json"
-uv run --locked --no-sync vkf materialize music "$project" --task-dir "$music_task" --from "$music_task/asset.json"
-uv run --locked --no-sync vkf save "$project" --from "$candidate_film" --expected "$draft_hash"
+uv run --locked --no-sync vkf materialize music "$project" --task-dir "$music_root" --from "$music_json"
 ```
 
-前三个命令分别返回来源、视觉或音乐的工程内引用。调用者把明确采用的记录组成完整 Film 候选，最后一次 CAS 保存。已有对象需要替换时明确选定目标，并同步已知引用。语音使用 [专用采用命令](../../vibe-speech/references/film.md)，可在保留样本时间的同时映射短语 ID。
-
-音乐资产的轨道字段见[音乐轨道](../../vibe-music/references/music.md#3-采用到短片)。
+- 来源传捕获时的 `SourceBundle` 和任务根，使用返回的 `sources`。由 `ContentDraft` 选取所需单元及其前置单元。
+- 视觉传[视觉草稿](../../vibe-visual/references/visual.md#校验与交付)和任务根，使用返回的 `entities`，带时序时还有 `actions`、`shots`。
+- 音乐传[导入时的资产根和资产 JSON](../../vibe-music/references/music.md#2-导入和生成音乐床)，用返回的 `asset` [配置轨道](../../vibe-music/references/music.md#3-采用到短片)。
 
 ## 保存与核对 Film
 
-采用 `ContentDraft` 时使用选定单元和已迁入的来源引用。将 `StoryboardDraft` 的段落、对象和镜头计划落实为 Film 的 `segments`、`entities`、`actions`、`shots`：屏幕文案落实到可见实体，变化落实到动作或可见区间，观察意图落实到 `Shot.observation`。复用视觉资产的稳定 ID；资产模式按分镜补可见区间，带时序结果核对所用锚点后接入。字段见 [Film 模型](../../../src/vkf/model/film.py)，最小候选见[静音示例](quickstart.md)。
+读取 `film.json` 时取同一份**原始字节的 SHA-256** 作为 `draft_hash`。把选定结果合并为完整候选 `candidate_film`，保留其余内容和稳定 ID。替换已有对象时同步其引用。字段见 [Film 模型](../../../src/vkf/model/film.py)，最小候选见[静音示例](quickstart.md)。
 
-`save` 使用读取工作稿时的**原始字节 SHA-256**做 CAS 保存。手工编辑候选时，可先用 `shasum -a 256 "$project/film.json"` 获取该值。遇到 `DRAFT_CONFLICT` 时重读工作稿，合并现有修改，再以新的哈希保存。
+将 `StoryboardDraft` 的段落、对象和镜头计划落实为 Film 的 `segments`、`entities`、`actions`、`shots`。上屏文案落实到可见实体，变化落实到动作或可见区间，动作后的观察停顿按 `Shot.observation` 设置。资产模式按分镜补可见区间，带时序结果核对所用锚点。按[图形与变化](../../vibe-visual/references/visual.md#图形与变化)补齐核心单元的 `visualEvidence`。改动已有录音绑定的短语时，先按[定稿同步与录音复用](../../vibe-speech/references/preparation.md#定稿同步与录音复用)处理。
+
+用项目写锁和 CAS 保存候选。
+
+```sh
+uv run --locked --no-sync vkf save "$project" --from "$candidate_film" --expected "$draft_hash"
+```
+
+需要绑定旁白时，在目标语音段保存后按[影片旁白采用](../../vibe-speech/references/film.md)操作。`save` 和 `audio bind` 成功后，下一次基于该版本写入时用返回的新 `draftHash`。遇到 `DRAFT_CONFLICT` 时重读工作稿、合并并重新核对后再试。
 
 用 `uv run --locked --no-sync vkf validate "$project"` 检查草稿结构与引用。用 `uv run --locked --no-sync vkf storyboard "$project"` 在 `builds/storyboard/<draftHash>/` 生成从 Film 派生的 `outline.md` 和 `storyboard.md`。
 
-保存使用项目写锁，沿用现有入口。静音或已有有效语音的影片可交给[视频制作](../../vibe-video/references/production.md)执行 `timeline` 和 `render`。编译使用实际语音锚点，音乐床用编译后的样本区间。必要时运行 [v1 迁移](#迁移静音-v1-工程)。
+需要制作时，将无旁白或已有有效语音绑定的影片交给[视频制作](../../vibe-video/references/production.md)执行 `timeline` 和 `render`。编译使用实际语音锚点，音乐床用编译后的样本区间。
 
 ## 迁移静音 v1 工程
 
@@ -53,4 +60,4 @@ uv run --locked --no-sync vkf migrate projects/legacy --to projects/legacy-v2
 uv run --locked --no-sync vkf validate projects/legacy-v2
 ```
 
-查看新工程的 `migration-report.json`，核对来源、引用、字段变化和未迁入的旧记录。原工程与旧交付包保留原格式。有语音段、BGM 或 SFX 声明的 v1 工程会返回诊断并拒绝发布副本。继续使用有声 v1 工程或旧构建时，用 `643e1c0` 的隔离 checkout 和匹配工具链，或使用旧交付自带的运行代码。兼容范围见[迁移与历史构建](../../../docs/implementation.md#compatibility)；旧命令与声学约束应查对应提交中的文档，不用于解释当前实现。
+查看新工程的 `migration-report.json`，核对来源、引用、字段变化和未迁入的旧记录。原工程与旧交付包保留原格式。有语音段、BGM 或 SFX 声明的 v1 工程会返回诊断并拒绝发布副本。继续使用有声 v1 工程或旧构建时，按旧交付自带的运行代码和说明操作，或从历史构建记录核实对应的可用源码版本，在隔离目录使用匹配工具链。兼容范围见[迁移与历史构建](../../../docs/implementation.md#compatibility)。

@@ -4,7 +4,13 @@
 
 ## 在普通目录准备语音
 
-`python -m vkf.audio prepare` 接受调用者的任务目录和一份口播 JSON。请求包含 `requestId`、`language` 和 `phrases`，每条短语给出唯一的 `id` 和 `speechText`。路径参数相对命令工作目录解析，候选资源路径相对任务目录。
+`python -m vkf.audio prepare` 接受任务目录和[口播请求](../../../src/vkf/audio/task_models.py)。指定请求 ID 和语言，从分镜按顺序提取每条短语的唯一 ID 和非空送读文本。
+
+```json
+{"requestId":"intro","language":"zh-CN","phrases":[{"id":"line1","speechText":"这里有两个圆片。"}]}
+```
+
+独立命令的路径参数相对命令工作目录解析，候选资源路径相对任务目录。生成用[语音预设与独立合成](#语音预设与独立合成)的 `--preset`，导入用 `--file`，复用本任务已有候选用 `--candidate`，三选一。
 
 ```sh
 uv run --locked --no-sync python -m vkf.audio prepare "$task" --request "$request" --file "$recording"
@@ -17,7 +23,7 @@ uv run --locked --no-sync python -m vkf.audio prepare "$task" --request "$reques
 uv run --locked --no-sync python -m vkf.audio status "$task"
 ```
 
-导入可直接提供 `audioReady` 的候选。显式请求对齐时，命令成功还需要 `timingReady`。对齐未完成时可保留音频，用同一候选重对齐。结果未知时先检查作业状态，只有明确指定匹配的 `--retry-unknown` 才会重新提交。旧 `vkf audio` 命令继续用于 Film 工程。
+按返回的 `candidateId` [定位 WAV 并交付](#试听与交付)。请求对齐后即使命令退出码为 1，也先查 `audioReady` 和诊断。已取得的音频可以保留，补齐[时间证据](#时间证据)后再用新返回的候选 ID。仅重读候选时，使用原 `--request` 和 `--candidate`，省略对齐参数。作业结果未知时按[作业复用与重试](#作业复用与重试)处理。
 
 ## 迁移候选
 
@@ -74,11 +80,15 @@ PY
 
 ## 时间证据
 
-提供方时间或原始证据缺失、无效时，`PROVIDER_TIMING_UNAVAILABLE` 会标明该证据不可用。可用音频继续保留为候选，可用 `--candidate` 指定它并补对齐。只有另有有效锚点时才会报告 `timingReady`。
+提供方未返回时间时，检查 `ALIGNMENT_REQUIRED`。提供的时间或其依赖无效时，`PROVIDER_TIMING_UNAVAILABLE` 可与补对齐成功同时出现。以最终候选的锚点判断时间是否可用，保留原诊断。
 
 时间证据须来自实际音频。对齐越界时保留原始结果和诊断，运行时不会自动加尾静音或截断锚点。有效条件见[时间证据契约](../../../docs/implementation.md#speech)。
 
-`--evidence <path>` 可导入已有的实际测量证据，依赖相对于证据文件目录，格式见 [TimingResult 与 EvidenceDocument](../../../src/vkf/audio/models.py)。`--regenerate` 为明确要求重新生成的请求开一次新尝试。作业为 `unknown` 时核对供应方结果和计费，再决定是否显式重试。口播变化只重做受影响段落，保留旧候选供比较。
+独立和工程准备命令均可用 `--aligner` 请求对齐。已有实测证据时，给 `--file` 或 `--candidate` 配 `--evidence <path>`，省略 `--aligner`。依赖相对于证据文件目录，格式见 [TimingResult 与 EvidenceDocument](../../../src/vkf/audio/models.py)。
+
+## 作业复用与重试
+
+用 `vkf speech status "$task"` 或 `vkf audio status "$project"` 查作业。进行中的作业等原结果。`unknown` 时先核对提交结果和可能的计费，获准重试后以原操作和参数指定 `--retry-unknown <jobId>`。若仅对齐结果未知，复用已取得的音频。`--regenerate` 仅用于明确要求重新生成的预设请求，无法绕过未知作业。
 
 ## 本地语音库
 
@@ -105,7 +115,7 @@ PY
 }
 ```
 
-按[命令配置](configuration.md#配置语音命令)核对提供方及真实调用授权。从仓库根目录运行，`task` 为普通任务目录，`request` 指向上节的口播 JSON，`preset` 指向刚保存的预设。独立入口的相对 `--request` 和 `--preset` 路径以命令工作目录为基准。
+按[命令配置](configuration.md#配置语音命令)核对提供方及真实调用授权。从仓库根目录运行，`task` 为普通任务目录，`request` 指向[口播请求](#在普通目录准备语音)，`preset` 指向刚保存的预设。
 
 ```sh
 uv run --locked --no-sync python -m vkf.audio prepare "$task" --request "$request" --preset "$preset"
@@ -115,11 +125,16 @@ uv run --locked --no-sync python -m vkf.audio prepare "$task" --request "$reques
 
 ## 定稿同步与录音复用
 
-试读可分开保留不同口播和对应候选。选定的读法若改变 `speechText`，即使只是等义展开或标点变化，也交由[脚本](../../vibe-script/references/script.md#分镜与台词)同步到定稿。已有 Film 工程时，把定稿改动合并到当前 `film.json`，按[工程保存规则](../../vibe-knowledge-flow/references/project.md#保存与核对-film)用原始草稿哈希执行 CAS 保存，再用保存后的哈希绑定。显示文案和短语身份仍合适时，保留 `displayText` 和短语 ID。
+试读可分开保留不同口播和对应候选。选定的读法若改变 `speechText`，即使只是等义展开或标点变化，也交由[脚本](../../vibe-script/references/script.md#分镜与台词)同步到定稿。显示文案和短语身份仍合适时，保留 `displayText` 和短语 ID。
 
-拆合已绑定旁白的短语时，保留原 WAV 和候选。在同一次 CAS 保存中更新短语及其引用，并省略该段失效的 `recording`。用保存返回的草稿哈希绑定已按新边界对齐的候选，再编译时间轴核对字幕。其他段的绑定随当前草稿保留。
+已有 Film 时，把定稿合并到当前 `film.json`。短语顺序、`id`、`displayText`、`speechText` 或 `critical` 改动都会使该段原有的[完整短语指纹](../../../src/vkf/audio/models.py)失效。按[工程保存规则](../../vibe-knowledge-flow/references/project.md#保存与核对-film)在同一次 CAS 保存中更新短语及其引用，省略该段失效的 `recording`，保留原 WAV、候选和其他段的绑定。
 
-旁白采用逐条核对定稿的 `speechText`。选中候选的请求和锚点已对应新定稿时，按[影片旁白采用](film.md)直接绑定该候选。已有 WAV 符合定稿但候选仍对应旧请求时，用新请求通过 `--file` 导入同一 WAV。短语边界仍对应时，用 `--evidence` 导入针对新请求、可回溯到原测量的时间证据，保留已核实的样本区间。边界有变时按实际录音重对齐。绑定后核对实际录音和编译时间轴。
+按候选所在目录选择复用方式：
+
+- [独立候选](film.md#采用普通任务目录的候选)有有效锚点、语言和逐条 `speechText` 匹配时，按顺序映射短语 ID 后直接采用。只改字幕也能沿用原样本区间。
+- [工程内候选](film.md#工程内准备与绑定)须目标段、语言、完整短语指纹和锚点都匹配才能直接绑定。仅指纹变了、实际送读文本仍相同时，可用 `--candidate` 复用原声。只有符合定稿的 WAV 时用 `--file` 导入。短语边界仍对应时，用 `--evidence` 提供针对新请求、可回溯到原测量的时间证据。边界有变时按实际录音重对齐。
+
+用保存返回的草稿哈希绑定当前候选，再核对实际录音和编译出的字幕与时间。
 
 ## 试听与交付
 

@@ -1,16 +1,14 @@
 ---
 name: vibe-speech
-description: 用定稿口播准备独立语音，或导入已有录音、对齐和采用旁白。适用于只要音频或影片的语音阶段。
+description: 为定稿口播选声、合成或核听旁白，导入录音、对齐短语或将候选绑定到 Film。可独立交付语音。
 ---
 
 # 语音制作
 
-先确定是交付独立音频，还是为影片准备可采用的旁白。
+按交付目标选择入口。真实服务可能发送口播并计费，生成和重试沿用当前会话已明确授权的范围。
 
-- 选择、复用或保存私人音色时，读[本地语音库](references/preparation.md#本地语音库)。
-- 独立合成时，按[语音预设与独立合成](references/preparation.md#语音预设与独立合成)准备 `voice.json` 和生成命令。
-- 导入已有录音、对齐、试听或复用候选，读[语音准备](references/preparation.md)。
-- 需要调用生成或本地对齐命令时，读[命令配置](references/configuration.md)。
-- 工程已有 `speech` 段或要采用独立候选时，读[影片旁白采用](references/film.md)。
+- 选择或保存音色时，读[本地语音库](references/preparation.md#本地语音库)。只核听指定录音时，直接按[试听与交付](references/preparation.md#试听与交付)检查原声。
+- 独立合成、导入或对齐时，读[在普通目录准备语音](references/preparation.md#在普通目录准备语音)。跨目录复制候选时读[迁移候选](references/preparation.md#迁移候选)。
+- 为 Film 的 `speech` 段准备或绑定旁白时，读[影片旁白采用](references/film.md)，按候选所在目录选择绑定命令。
 
-按实际 `audioReady` 和 `timingReady` 交付并报告诊断。
+需要生成或调用对齐器时读[命令配置](references/configuration.md)。独立 WAV 在 `audioReady` 后可交付，要求对齐时还须 `timingReady`。实际试听与技术诊断分别报告。

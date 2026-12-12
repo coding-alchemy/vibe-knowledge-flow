@@ -1,6 +1,6 @@
 # 静音工程示例
 
-先按[公共环境](../../../docs/usage.md#安装与工程目录)准备工具。从仓库根目录执行[初始化并导入资料示例](project.md#来源)，使用得到的 `project`。新片或改版的制作简报见[创作流程](creative-workflow.md#1-写制作简报)。
+先按[公共环境](../../../docs/usage.md#安装与工程目录)准备工具。从仓库根目录执行[初始化并导入资料示例](project.md#来源)，在同一终端沿用刚创建的 `project`。本例用初始化的主题与来源标记试跑制作链路。创作新片时按[制作简报](creative-workflow.md#1-写制作简报)设置外观和来源标记。
 
 下面从刚导入的工程生成候选 Film，引用冻结原文的一句话，并安排一镜、一段静音和一条画面文字。
 
@@ -54,4 +54,4 @@ uv run --locked --no-sync vkf render "$project" --range 0:30 --draft
 uv run --locked --no-sync vkf render "$project"
 ```
 
-示例使用 30 fps，180 帧即 6 秒。静音段无需录音，独立字幕为空。检查实际范围与诊断见[视频制作](../../vibe-video/references/production.md)。
+前一次渲染只试出首秒。用最后一次返回的 `videoPath` 和 `buildId` 交付 6 秒整片，核对范围为 `[0,180)`。静音段无需录音，独立字幕为空。检查实际范围与诊断见[视频制作](../../vibe-video/references/production.md)。

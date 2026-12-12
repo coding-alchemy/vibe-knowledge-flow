@@ -1,6 +1,8 @@
 # 独立创作结果校验与交付
 
-这个文件适用于内容、解释、分镜和视觉结果。按[草稿类型](../../../src/vkf/authoring/models.py)编写任务根下的 `result.json`，使用该格式的 `schemaVersion: 1`。以结果文件所在目录为任务根。各 `inputs` 项必须以相同路径及哈希登记在 `files`，交付时保留这些相对路径与字节。需要外部 typed 记录时，用同时登记于 `inputs` 和 `files` 的 `context.recordsRef` 引入；它只读取显式定义的记录。引用固定来源时带上其文件闭包。
+内容、解释、分镜和视觉结果按[草稿类型](../../../src/vkf/authoring/models.py)编写 `result.json`，使用 `schemaVersion: 1` 和对应的 `stage`。以结果文件所在目录为任务根。各 `inputs` 项以相同路径及哈希登记在 `files`，交付时保留相对路径与字节。
+
+引用当前稿未声明的上游记录时，将所需记录及其依赖提取为 `ContextRecords`，用 `context.recordsRef` 指向该文件并在 `inputs` 和 `files` 同时登记。例如解释稿引用内容单元时，提取所用的 `units` 及其前置单元。完整上游草稿含额外字段，不能直接用作 `recordsRef`。同一对象在上下文和当前结果中只声明一次。引用原段时，在当前结果的 `sources` 和 `files` 带齐对应来源、快照及相对图片。
 
 从[已准备 Python 锁定依赖的仓库根目录](../../../docs/usage.md#安装与工程目录)运行以下命令。`task` 指向结果文件所在目录。
 

@@ -1,15 +1,14 @@
 ---
 name: vibe-video
-description: 从已有有效 Film 与资源编译、渲染、预览、恢复、审阅或导出知识短片。适用于已有工程的制作阶段。
+description: 从 Film 编译或渲染知识短片，恢复与预览冻结构建，审阅成片或独立 MP4，导出、选回或重渲便携工程。
 ---
 
 # 视频制作
 
-从有效 Film、可用资源和目标范围开始。
-
-- 编译、出片、恢复、预览或布局检查时读[视频制作](references/production.md)。只渲染时交付构建、媒体与诊断。准备新制或改版的代表片段、整片送看时，按[实际画面与外观兼容](references/production.md#实际画面与外观兼容)预审。
-- 审阅实际成片时读[创作审阅](references/creative-review.md)，按实际构建、输入修订和帧区间记录。
-- 正式导出、选择历史交付或独立重渲时读[交付说明](references/delivery.md)。
+- 编译或出片用当前 Film 和资源。恢复、预览或查布局时先定位指定构建。按[视频制作](references/production.md)执行，原样渲染交付媒体、范围和诊断。
+- 新片或改版送看前按[实际画面与外观兼容](references/production.md#实际画面与外观兼容)预审。收到读不完、答案提前或结尾不清等反馈时，按[播放复查](references/production.md#阅读思考与翻页复查)核对相关片段。
+- 审片、登记结论或变更验收要求时读[创作审阅](references/creative-review.md)。只有独立 MP4 时可按实际媒体做预审。
+- 正式导出、选回历史交付或独立重渲时读[交付说明](references/delivery.md)。
 
 ## 片内命名与标识
 

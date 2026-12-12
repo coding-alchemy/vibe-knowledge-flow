@@ -4,7 +4,7 @@
 
 ## 固定来源
 
-从[已准备 Python 锁定依赖的仓库根目录](../../../docs/usage.md#安装与工程目录)执行。捕获与内容校验可在没有 Chromium、FFmpeg 的环境完成。
+从[已准备 Python 锁定依赖的仓库根目录](../../../docs/usage.md#安装与工程目录)执行。以下用合成材料示范。处理实际资料时将输入换成原 Markdown 路径，多份资料或新版分别用新的输出文件名。
 
 ```sh
 task=$(mktemp -d)
@@ -12,11 +12,11 @@ printf '# 展签\n\n有可夹标记的展板可以使用夹子。\n' > "$task/or
 uv run --locked --no-sync vkf sources capture "$task/original.md" --task-dir "$task" --output "$task/bundle.json"
 ```
 
-[`capture_markdown(source, task_dir)`](../../../src/vkf/sources/capture.py) 返回相同 `SourceBundle`，固定原字节与相对图片。内容 Agent 参考捕获材料编写 `ContentDraft`，其中 `sources` 与 `files` 可复用捕获结果，`units` 保存主张和引用，`terms` 与 `openQuestions` 保存术语和待核实问题。原位置用于溯源。
+[`capture_markdown(source, task_dir)`](../../../src/vkf/sources/capture.py) 返回相同 `SourceBundle`，固定原字节与相对图片。`ContentDraft` 沿用捕获的 `sources` 和 `files`，按来源 ID 和文件路径分别去重。需要[接入影片](../../vibe-knowledge-flow/references/project.md#接入独立素材)时一并交接含 `origins` 的原始 `bundle.json`，供 `materialize sources` 使用。
 
 Markdown 图片使用可读取的本地相对路径。遇到 `RESOURCE_PENDING` 先补本地图片，遇到 `RESOURCE_MISSING` 或 `RESOURCE_PATH` 先核对文件和路径边界。
 
-引用使用冻结 Markdown 的 UTF-16 半开区间 `[startOffset,endOffset)`。引用应非空且位于正文内，边界应落在完整字符之间。开头的 UTF-8 BOM 保留在快照字节和哈希中，计算偏移时排除。
+引用采用冻结 Markdown 的非空 UTF-16 半开区间 `[startOffset,endOffset)`。用 [`source_contents`](../../../src/vkf/sources/ranges.py) 解码快照原字节，排除开头的 BOM，保留原换行。以完整字符为界，按 `len(前缀.encode("utf-16-le")) // 2` 计算偏移，避免 CRLF 或表情符号使引用错位。哈希始终取原字节。
 
 ## 选择主张与解释依据
 
@@ -39,9 +39,9 @@ Markdown 图片使用可读取的本地相对路径。遇到 `RESOURCE_PENDING` 
 
 选少量能组成完整解释的核心单元。准备删去一项可能影响结论的前提、异议或更正时，读一遍剩余主张，指出哪一句会失真或变强。保留所需限定，或把主张收窄到证据支持的范围。保留会改变观众下一步选择的辅助内容，把其余单元设为 `used: false`。用 `Unit.claimType` 区分来源事实、作者解读、建议和新编示例，在 `Unit.conditions` 写成立条件及边界。
 
-逐项核对 `sourceRefs` 指向冻结来源的实际支持范围，包括 ID、SHA-256、章节和 UTF-16 半开区间。引用事实与片中解释分别核对。新编人物、情境和示意数值应有清楚标识，解释结论的力度以来源和条件为限。
+逐项按 `sourceRefs` 的 ID、SHA-256 和区间从快照回读原段，核对章节，分别检查原文事实与片中解释是否有据。换版后，按新快照重新定位受影响的引用，连同依赖该依据的主张、理由和限定一起复核。新编人物、情境和示意数值应有清楚标识，解释结论的力度以来源和条件为限。
 
-用 `Unit.question`、`claim` 和 `sourceRefs` 交接问题、说话者与原段。作者有意留给读者的选择及支持各方的理由一起写入主张。`openQuestions` 只记录资料缺失或证据不足而待核实的问题。有前后依赖时用 `prerequisites`。尚无镜头时可留空 `visualEvidence`，进入画面设计时由[视觉规则](../../vibe-visual/references/visual.md)补充观众证据。只做分析时交付到本阶段。需要完整解释时交给[脚本 Skill](../../vibe-script/SKILL.md)。
+用 [`Unit`](../../../src/vkf/model/film.py) 的 `question`、`claim` 和 `sourceRefs` 交接问题、说话者与原段。作者有意留给读者的选择及支持各方的理由一起写入主张。`terms` 保存术语释义，`openQuestions` 只记资料缺失或证据不足的待核事项。有前后依赖时用 `prerequisites`。尚无镜头时可留空 `visualEvidence`，在[采用到 Film](../../vibe-knowledge-flow/references/project.md#保存与核对-film)时按实际镜头补齐。需要完整解释时交给[脚本 Skill](../../vibe-script/SKILL.md)。
 
 ## 校验与交付
 

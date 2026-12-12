@@ -5,4 +5,4 @@ description: 固定资料、核对来源并交付可追溯的内容分析或主�
 
 # 内容理解
 
-输入为资料与受众，问题或章节可由用户指定。先读[来源捕获与内容分析](references/sources-and-analysis.md)确定选题或概括范围、固定资料并核对主张，再按[独立结果校验与交付](references/authoring-results.md)验明引用和文件闭包。交付可核验的 `ContentDraft`、工作稿及未解决问题。只分析资料时到此结束。
+按[来源捕获与内容分析](references/sources-and-analysis.md)区分指定范围、自由选题和整章或全书概括。沿用与本次委托相符的固定来源，新增或换版的资料先捕获，再核对主张与依据。按[独立结果校验与交付](references/authoring-results.md)交付 `ContentDraft`、依赖、工作稿和待核事项。只分析资料时到此结束。
